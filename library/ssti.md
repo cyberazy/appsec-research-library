@@ -51,3 +51,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2020-04-12 | @SecGus | technique | RCE SSTI payload in Flask Jinja2 without using ".", calling init, class or bruteforcing of | [post](https://x.com/SecGus/status/1249445491710013450) |
 | 2019-03-29 | @LooseSecurity | technique | Wow, this is a great payload for si | [post](https://x.com/LooseSecurity/status/1111431867553636352) |
 
+## Techniques shared by tracked researchers
+
+3 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@suslu7616](../researchers/suslu7616.md#server-side-template-injection) (3)

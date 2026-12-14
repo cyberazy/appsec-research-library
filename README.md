@@ -2,6 +2,8 @@
 
 An annotated, taxonomy-driven bibliography of offensive web and application security research. It covers 737 entries from 276 researchers and practitioners, published between 2016 and 2026 and grouped into 35 vulnerability classes under 7 research themes.
 
+A second dimension, the [researcher perspective](researchers/README.md), follows 31 public bug bounty and security researchers and indexes 873 techniques, tools and write-ups they shared (2015 to 2026), each summarised in my own words and mapped onto the same taxonomy.
+
 I maintain this library alongside my own bug bounty work. It is how I track where real-world vulnerability research is heading, which techniques keep recurring across bug classes, and where open research questions remain.
 
 ## Why this library exists
@@ -15,6 +17,15 @@ The themes match my research interests:
 - **Protocol-level and network-edge security:** HTTP request smuggling (desync), cache poisoning, host and header attacks
 - **Black-box testing methodology:** reconnaissance, attack-surface discovery and mobile-API reversing
 - **Vulnerability disclosure:** how findings are reported, triaged and published
+
+## Two ways in
+
+| View | Start from | Size | Entry point |
+| --- | --- | --- | --- |
+| **Library** | A vulnerability class | 737 entries, 35 classes | [Taxonomy](#taxonomy) below |
+| **Researcher perspective** | A practitioner | 873 items, 31 researchers | [researchers/README.md](researchers/README.md) |
+
+Each library category page links to the researchers whose shared techniques map to that class, and each researcher page links back to the category pages.
 
 ## Taxonomy
 
@@ -59,7 +70,21 @@ The themes match my research interests:
 
 Most entries come from 2024 to 2026. Two trends stand out: AI and LLM attack surfaces have emerged as a bug class of their own, and protocol-level research such as HTTP desync and cache attacks continues to move from conference talks into day-to-day hunting practice.
 
-The figures above can be regenerated from [`data/entries.csv`](data/entries.csv) with [`scripts/stats.py`](scripts/stats.py).
+**Researcher perspective at a glance**
+
+| Theme | Items | Researchers |
+| --- | ---: | ---: |
+| Reconnaissance and black-box methodology | 276 | 29 |
+| Authentication, authorization and logic | 154 | 22 |
+| Server-side injection and input handling | 143 | 21 |
+| Client-side and browser security | 131 | 25 |
+| AI / LLM security | 104 | 13 |
+| Protocol, infrastructure and network-edge security | 50 | 18 |
+| Outside the web taxonomy | 15 | 4 |
+
+Of the 873 researcher items, 425 (49%) date from 2025 or 2026, and AI / LLM security already has 104 items from 13 researchers: practitioners now describe building and steering AI agents for vulnerability discovery as part of their everyday method.
+
+The figures above can be regenerated from [`data/entries.csv`](data/entries.csv), [`data/researchers.csv`](data/researchers.csv) and [`data/researcher_techniques.csv`](data/researcher_techniques.csv) with [`scripts/stats.py`](scripts/stats.py).
 
 ## Research notes
 
@@ -73,14 +98,18 @@ Longer write-ups where I analyse a single piece of research in depth:
 2. **Filtering.** Only high-signal entries were kept: write-ups, techniques, research, tools and training material. Congratulatory posts, motivational posts and event reminders were removed, and near-duplicate reshares were merged.
 3. **Classification.** Each entry is assigned one primary vulnerability class and one entry type. Entries relevant to more than one class are cross-listed.
 4. **Annotation.** 93 entries carry an annotation written in my own words. The others are indexed with date, author, type, a short identifying excerpt of the title and a link to the original.
-5. **Validity.** Offensive techniques age quickly. Every category page reminds readers to verify a technique against current browsers, frameworks and defences.
+5. **Researcher perspective.** In December 2026 the public X timelines of 31 researcher accounts were reviewed from account creation to the collection date. Posts with a reusable technique, tool or write-up were kept and summarised in my own words. Milestones, earnings, career chatter, jokes and posts without a source link were dropped. See [researchers/README.md](researchers/README.md#method).
+6. **Validity.** Offensive techniques age quickly. Every category page reminds readers to verify a technique against current browsers, frameworks and defences.
 
 ## Repository layout
 
 ```
 library/        one page per vulnerability class (annotations + index table)
+researchers/    one page per tracked researcher + an index (researcher perspective)
 notes/          in-depth research notes
-data/           entries.csv: one row per entry (machine-readable)
+data/           entries.csv: one row per library entry
+                researchers.csv: one row per researcher
+                researcher_techniques.csv: one row per researcher item
 scripts/        stats.py: reproduces the corpus statistics
 ```
 
@@ -98,10 +127,28 @@ scripts/        stats.py: reproduces the corpus statistics
 | `writeup_urls` | Linked blog posts or reports, space-separated |
 | `annotated` | `yes` if the entry has an own-words annotation |
 
+## Dataset schema (`data/researcher_techniques.csv`)
+
+| Column | Description |
+| --- | --- |
+| `handle` | Researcher's public X handle |
+| `category` | Library category, or `other` for items outside the web taxonomy |
+| `theme` | Research theme (as above, plus `other`) |
+| `date` | Date of the post (YYYY-MM-DD, UTC, from the post ID where available) |
+| `type` | technique, writeup, tool, learning |
+| `title` | My short title for the item, or a short excerpt of a linked write-up title |
+| `summary` | Own-words summary (empty for items indexed only by title and link) |
+| `source_url` | Link to the original post |
+| `other_urls` | Linked write-ups, tools or related posts, space-separated |
+| `in_library` | `yes` if the same source is also in `entries.csv` |
+
+`data/researchers.csv` holds one row per researcher: handle, public profile URL, my one-line summary of their focus areas, posts reviewed, items indexed, first and last item dates and the top three categories.
+
 ## Limitations
 
 - The corpus is biased toward content shared on X by the bug bounty community. Academic papers are underrepresented and will be added over time.
 - Entry types are assigned by keyword rules followed by spot checks, so some entries may be misclassified.
+- The researcher perspective covers 31 accounts that I chose. It is not a ranking or a representative sample, and researcher items are classified by topic and keyword rules followed by spot checks.
 - Links can rot. The original URL is kept as the citation of record.
 
 ## Copyright and licensing

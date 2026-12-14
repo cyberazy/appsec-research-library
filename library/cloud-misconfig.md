@@ -61,3 +61,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2022-01-17 | @omespino | writeup | Private Bug Bounty: Firebase database exposed by misconfiguration – $2,000 USD A ([write-up](https://omespino.com/write-up-private-bug-bounty-firebase-database-exposed-by-misconfiguration-2000-usd/)) | [post](https://x.com/omespino/status/1483127816317116417) |
 | 2019-01-12 | @10Harshjoshi | technique | How to know the name of inside-site s3 bucket just put %c0 into url bounty Tip | [post](https://x.com/10Harshjoshi/status/1084051087059865600) |
 
+## Techniques shared by tracked researchers
+
+9 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@d00xing](../researchers/d00xing.md#cloud-misconfiguration) (3), [@hacker_](../researchers/hacker_.md#cloud-misconfiguration) (2), [@05__Yash](../researchers/05__Yash.md#cloud-misconfiguration) (1), [@_godiego__](../researchers/_godiego__.md#cloud-misconfiguration) (1), [@_jensec](../researchers/_jensec.md#cloud-misconfiguration) (1), [@ofjaaah](../researchers/ofjaaah.md#cloud-misconfiguration) (1)

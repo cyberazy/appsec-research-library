@@ -28,3 +28,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2024-02-03 | @thebinarybot | technique | Welcome back to the 6th part of the Beginner Bug Bounty series with thebinarybot Today l | [post](https://x.com/thebinarybot/status/1753855594845356515) |
 | 2019-12-28 | @ghostlulz1337 | writeup | Cross-Origin Resource Sharing (CORS) can be used to bypass the Same Origin Policy(SOP) and ([write-up](https://www.ghostlulz.com/cross-origin-resource-sharing-cors)) | [post](https://x.com/ghostlulz1337/status/1210957921632296967) |
 
+## Techniques shared by tracked researchers
+
+6 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@_jensec](../researchers/_jensec.md#cors-misconfiguration) (4), [@suslu7616](../researchers/suslu7616.md#cors-misconfiguration) (2)

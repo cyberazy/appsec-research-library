@@ -38,3 +38,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2020-01-12 | @InonShkedy | technique | API TIP : 12/31- Testing for BOLA (IDOR)? Even if the ID is GUID or non-numeric, try to s | [post](https://x.com/InonShkedy/status/1216282083644956674) |
 | 2019-06-14 | @intigriti | writeup | MUST-READ: learn how and his team earned a whopping €20K with one IDOR trick ([write-up](https://medium.com/@matti.bijnens/how-spending-our-saturday-hacking-earned-us-20k-60990c4678d4)) | [post](https://x.com/intigriti/status/1139486192943161354) |
 
+## Techniques shared by tracked researchers
+
+33 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@_jensec](../researchers/_jensec.md#idor--bola) (6), [@bountywriteups](../researchers/bountywriteups.md#idor--bola) (5), [@zseano](../researchers/zseano.md#idor--bola) (5), [@_nnxxrr_](../researchers/_nnxxrr_.md#idor--bola) (3), [@a7mad__n1](../researchers/a7mad__n1.md#idor--bola) (3), [@Zaddyzaddy](../researchers/Zaddyzaddy.md#idor--bola) (3), [@m0chan98](../researchers/m0chan98.md#idor--bola) (2), [@aacle_](../researchers/aacle_.md#idor--bola) (1), [@hacker_](../researchers/hacker_.md#idor--bola) (1), [@mdp_sec](../researchers/mdp_sec.md#idor--bola) (1), [@migtissera](../researchers/migtissera.md#idor--bola) (1), [@rez0__](../researchers/rez0__.md#idor--bola) (1), [@suslu7616](../researchers/suslu7616.md#idor--bola) (1)

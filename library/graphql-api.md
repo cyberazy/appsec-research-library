@@ -50,3 +50,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2020-02-15 | @R0X4R | technique | A small tip for bug hunters while testing on GraphQL use schema query instead of introsp | [post](https://x.com/R0X4R/status/1228524631348277249) |
 | 2019-12-25 | @Unknownuser1806 | technique | 2FA Bypass Techniques — Only Checklists Find Secret API-Keys GraphQL IDOR leads to informa | [post](https://x.com/Unknownuser1806/status/1209821575450517504) |
 
+## Techniques shared by tracked researchers
+
+19 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@aacle_](../researchers/aacle_.md#graphql-and-api-security) (3), [@GodfatherOrwa](../researchers/GodfatherOrwa.md#graphql-and-api-security) (3), [@_godiego__](../researchers/_godiego__.md#graphql-and-api-security) (2), [@ide9x](../researchers/ide9x.md#graphql-and-api-security) (2), [@_jensec](../researchers/_jensec.md#graphql-and-api-security) (1), [@a7mad__n1](../researchers/a7mad__n1.md#graphql-and-api-security) (1), [@bountywriteups](../researchers/bountywriteups.md#graphql-and-api-security) (1), [@hacker_](../researchers/hacker_.md#graphql-and-api-security) (1), [@mdp_sec](../researchers/mdp_sec.md#graphql-and-api-security) (1), [@Paaastha](../researchers/Paaastha.md#graphql-and-api-security) (1), [@rez0__](../researchers/rez0__.md#graphql-and-api-security) (1), [@Zaddyzaddy](../researchers/Zaddyzaddy.md#graphql-and-api-security) (1), [@zseano](../researchers/zseano.md#graphql-and-api-security) (1)

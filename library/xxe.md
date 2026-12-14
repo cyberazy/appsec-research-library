@@ -40,3 +40,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2019-08-03 | @_r_netsec | writeup | Introduction to XML External Entity (XXE) vulnerabilities in WebGoat 8 Writeup | [post](https://x.com/_r_netsec/status/1157768880342781952) |
 | 2018-12-10 | @payloadartist | technique | A Handy reference on: - Recon - SQLi - XXE (OOB) - , generic payl | [post](https://x.com/payloadartist/status/1072006144699158529) |
 
+## Techniques shared by tracked researchers
+
+7 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@infosec_au](../researchers/infosec_au.md#xml-external-entities-xxe) (4), [@hacker_](../researchers/hacker_.md#xml-external-entities-xxe) (2), [@aacle_](../researchers/aacle_.md#xml-external-entities-xxe) (1)

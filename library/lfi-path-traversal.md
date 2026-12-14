@@ -28,3 +28,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2022-09-21 | @therceman | writeup | Bug Bounty Writeup Always check generated PDF for HTML injection. There is a chance that y ([write-up](https://buer.haus/2017/06/29/escalating-xss-in-phantomjs-image-rendering-to-ssrflocal-file-read/)) | [post](https://x.com/therceman/status/1572462735807365120) |
 | 2021-12-27 | @XssMice | writeup | Some Writeups Which May Change Your BugBounty Hunting Path | [post](https://x.com/XssMice/status/1475324888030187520) |
 
+## Techniques shared by tracked researchers
+
+14 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@GodfatherOrwa](../researchers/GodfatherOrwa.md#lfi-and-path-traversal) (6), [@jaytezer](../researchers/jaytezer.md#lfi-and-path-traversal) (2), [@suslu7616](../researchers/suslu7616.md#lfi-and-path-traversal) (2), [@Zaddyzaddy](../researchers/Zaddyzaddy.md#lfi-and-path-traversal) (2), [@_godiego__](../researchers/_godiego__.md#lfi-and-path-traversal) (1), [@hacker_](../researchers/hacker_.md#lfi-and-path-traversal) (1)

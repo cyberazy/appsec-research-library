@@ -67,3 +67,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2019-08-05 | @filedescriptor | writeup | A private talk I did few years ago, about how I turned a self-XSS to a site-wide CSRF on T ([write-up](https://speakerdeck.com/filedescriptor/killing-with)) | [post](https://x.com/filedescriptor/status/1158303641918251009) |
 | 2017-08-26 | @h1_sp1d3r | tool | Made a GitHub repo for the SWF-based JSON CSRF exploitation: Thanks to for shar | [post](https://x.com/h1_sp1d3r/status/901566530944733184) |
 
+## Techniques shared by tracked researchers
+
+6 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@_jensec](../researchers/_jensec.md#cross-site-request-forgery) (3), [@_nnxxrr_](../researchers/_nnxxrr_.md#cross-site-request-forgery) (1), [@n1m0_](../researchers/n1m0_.md#cross-site-request-forgery) (1), [@suslu7616](../researchers/suslu7616.md#cross-site-request-forgery) (1)

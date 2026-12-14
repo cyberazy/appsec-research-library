@@ -54,3 +54,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2023-05-03 | @0x_rood | writeup | guys i found file upload, already bypass extension with .php 2 and get stored xss, but i w | [post](https://x.com/0x_rood/status/1653803823352168448) |
 | 2022-08-29 | @Steiner254 | technique | If you find a file upload function for an image, try introducing | [post](https://x.com/Steiner254/status/1564118488175755267) |
 
+## Techniques shared by tracked researchers
+
+6 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@aacle_](../researchers/aacle_.md#file-upload) (4), [@_N0xi0us_](../researchers/_N0xi0us_.md#file-upload) (1), [@jaytezer](../researchers/jaytezer.md#file-upload) (1)

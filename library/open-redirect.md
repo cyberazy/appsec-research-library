@@ -35,3 +35,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2021-02-18 | @Dheerajmadhukar | tool | That's my morning :/ 1. Unauth Arbitrary File Deletion Dup 2. Rea | [post](https://x.com/Dheerajmadhukar/status/1362226251033759747) |
 | 2019-04-23 | @LooseSecurity | technique | Open redirects can be escalated at times: Open Redire | [post](https://x.com/LooseSecurity/status/1120638007760117760) |
 
+## Techniques shared by tracked researchers
+
+5 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@zseano](../researchers/zseano.md#open-redirect) (4), [@suslu7616](../researchers/suslu7616.md#open-redirect) (1)

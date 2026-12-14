@@ -33,3 +33,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2022-04-06 | @Jhaddix | writeup | Ben does an awesome writeup of how leaked credentials make it to public repos an ([write-up](https://www.youtube.com/watch?v=gkKLV-r_OQI)) | [post](https://x.com/Jhaddix/status/1511823735052931076) |
 | 2021-02-05 | @Virdoex_hunter | tool | Tip github dork : "" "servicename" able to get mailgun api key exploited and get smtp cred | [post](https://x.com/Virdoex_hunter/status/1357573163606044674) |
 
+## Techniques shared by tracked researchers
+
+11 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@aacle_](../researchers/aacle_.md#information-disclosure-and-secrets) (3), [@_godiego__](../researchers/_godiego__.md#information-disclosure-and-secrets) (2), [@_jensec](../researchers/_jensec.md#information-disclosure-and-secrets) (1), [@d00xing](../researchers/d00xing.md#information-disclosure-and-secrets) (1), [@hacker_](../researchers/hacker_.md#information-disclosure-and-secrets) (1), [@lostsec_](../researchers/lostsec_.md#information-disclosure-and-secrets) (1), [@m0chan98](../researchers/m0chan98.md#information-disclosure-and-secrets) (1), [@mdp_sec](../researchers/mdp_sec.md#information-disclosure-and-secrets) (1)

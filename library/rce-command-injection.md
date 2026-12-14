@@ -109,3 +109,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2021-04-09 | @Virdoex_hunter | learning | First one on ncscnl government vdp Bug : Blind command injection Tip : solve portswigger o | [post](https://x.com/Virdoex_hunter/status/1380544856154632199) |
 | 2021-03-17 | @secureitmania | writeup | Checkout my latest BugBounty writeup os command injection | [post](https://x.com/secureitmania/status/1372187015194701824) |
 
+## Techniques shared by tracked researchers
+
+31 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@Zaddyzaddy](../researchers/Zaddyzaddy.md#rce-and-command-injection) (9), [@infosec_au](../researchers/infosec_au.md#rce-and-command-injection) (7), [@_jensec](../researchers/_jensec.md#rce-and-command-injection) (4), [@hacker_](../researchers/hacker_.md#rce-and-command-injection) (3), [@a7mad__n1](../researchers/a7mad__n1.md#rce-and-command-injection) (2), [@migtissera](../researchers/migtissera.md#rce-and-command-injection) (2), [@rez0__](../researchers/rez0__.md#rce-and-command-injection) (2), [@m0chan98](../researchers/m0chan98.md#rce-and-command-injection) (1), [@Paaastha](../researchers/Paaastha.md#rce-and-command-injection) (1)

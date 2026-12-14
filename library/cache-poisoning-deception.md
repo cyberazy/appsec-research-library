@@ -58,3 +58,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2021-12-09 | @albinowax | writeup | If a server reflects the Connection or Keep-Alive header over HTTP/2, you might be able to ([write-up](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Keep-Alive)) | [post](https://x.com/albinowax/status/1468941906012950535) |
 | 2018-07-17 | @albinowax | writeup | I'll start: A New Era of SSRF: Ticket Trick: Web Cache Deception: Safari and Client-Side A ([write-up](https://www.blackhat.com/docs/us-17/thursday/us-17-Tsai-A-New-Era-Of-SSRF-Exploiting-URL-Parser-In-Trending-Programming-Languages.pdf)) | [post](https://x.com/albinowax/status/1019248271498280960) |
 
+## Techniques shared by tracked researchers
+
+16 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@aacle_](../researchers/aacle_.md#web-cache-poisoning-and-deception) (5), [@inzo____](../researchers/inzo____.md#web-cache-poisoning-and-deception) (5), [@bountywriteups](../researchers/bountywriteups.md#web-cache-poisoning-and-deception) (3), [@_godiego__](../researchers/_godiego__.md#web-cache-poisoning-and-deception) (1), [@_N0xi0us_](../researchers/_N0xi0us_.md#web-cache-poisoning-and-deception) (1), [@suslu7616](../researchers/suslu7616.md#web-cache-poisoning-and-deception) (1)

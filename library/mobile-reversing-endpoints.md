@@ -193,3 +193,8 @@ A short recommendation of a 'SSL pinning bypass by Frida' resource, explicitly f
 
 An early, short pointer from s0md3v to his tool Diggy, which extracts endpoints from APK files. The same tool was also circulated by @PentestToolz in April 2018 (https://x.
 
+## Techniques shared by tracked researchers
+
+20 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@_jensec](../researchers/_jensec.md#mobile-reversing-and-hidden-endpoints) (4), [@bountywriteups](../researchers/bountywriteups.md#mobile-reversing-and-hidden-endpoints) (3), [@zseano](../researchers/zseano.md#mobile-reversing-and-hidden-endpoints) (3), [@05__Yash](../researchers/05__Yash.md#mobile-reversing-and-hidden-endpoints) (2), [@aacle_](../researchers/aacle_.md#mobile-reversing-and-hidden-endpoints) (2), [@mdp_sec](../researchers/mdp_sec.md#mobile-reversing-and-hidden-endpoints) (2), [@lostsec_](../researchers/lostsec_.md#mobile-reversing-and-hidden-endpoints) (1), [@m0chan98](../researchers/m0chan98.md#mobile-reversing-and-hidden-endpoints) (1), [@Paaastha](../researchers/Paaastha.md#mobile-reversing-and-hidden-endpoints) (1), [@Zaddyzaddy](../researchers/Zaddyzaddy.md#mobile-reversing-and-hidden-endpoints) (1)

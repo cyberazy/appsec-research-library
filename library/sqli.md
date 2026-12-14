@@ -78,3 +78,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2021-10-15 | @CyCatz_Official | technique | Blind SQL Injection 1. What is a injection? 2. What types o | [post](https://x.com/CyCatz_Official/status/1448844254806097923) |
 | 2021-07-30 | @bugbounty0 | technique | SQLI on a Bugcrowd Private Program | [post](https://x.com/bugbounty0/status/1421146628736446466) |
 
+## Techniques shared by tracked researchers
+
+42 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@GodfatherOrwa](../researchers/GodfatherOrwa.md#sql-injection) (9), [@hacker_](../researchers/hacker_.md#sql-injection) (7), [@lostsec_](../researchers/lostsec_.md#sql-injection) (7), [@suslu7616](../researchers/suslu7616.md#sql-injection) (5), [@a7mad__n1](../researchers/a7mad__n1.md#sql-injection) (4), [@bountywriteups](../researchers/bountywriteups.md#sql-injection) (2), [@infosec_au](../researchers/infosec_au.md#sql-injection) (2), [@mdp_sec](../researchers/mdp_sec.md#sql-injection) (2), [@_godiego__](../researchers/_godiego__.md#sql-injection) (1), [@d00xing](../researchers/d00xing.md#sql-injection) (1), [@ofjaaah](../researchers/ofjaaah.md#sql-injection) (1), [@Zaddyzaddy](../researchers/Zaddyzaddy.md#sql-injection) (1)

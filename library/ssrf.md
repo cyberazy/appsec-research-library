@@ -73,3 +73,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2020-10-05 | @filedescriptor | writeup | New video! I will talk about how you can abuse IDN and Unicode tricks to make ([write-up](https://www.youtube.com/watch?v=f1XCvDCO22U)) | [post](https://x.com/filedescriptor/status/1313053417753899008) |
 | 2017-07-28 | @albinowax | technique | Awesome URL abuse for SSRF by | [post](https://x.com/albinowax/status/890725759861403648) |
 
+## Techniques shared by tracked researchers
+
+40 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@infosec_au](../researchers/infosec_au.md#server-side-request-forgery) (10), [@aacle_](../researchers/aacle_.md#server-side-request-forgery) (7), [@hacker_](../researchers/hacker_.md#server-side-request-forgery) (5), [@bountywriteups](../researchers/bountywriteups.md#server-side-request-forgery) (4), [@ofjaaah](../researchers/ofjaaah.md#server-side-request-forgery) (3), [@mdp_sec](../researchers/mdp_sec.md#server-side-request-forgery) (2), [@suslu7616](../researchers/suslu7616.md#server-side-request-forgery) (2), [@_jensec](../researchers/_jensec.md#server-side-request-forgery) (1), [@a7mad__n1](../researchers/a7mad__n1.md#server-side-request-forgery) (1), [@deb_security](../researchers/deb_security.md#server-side-request-forgery) (1), [@GodfatherOrwa](../researchers/GodfatherOrwa.md#server-side-request-forgery) (1), [@lostsec_](../researchers/lostsec_.md#server-side-request-forgery) (1), [@migtissera](../researchers/migtissera.md#server-side-request-forgery) (1), [@rez0__](../researchers/rez0__.md#server-side-request-forgery) (1)

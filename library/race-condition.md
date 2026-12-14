@@ -51,3 +51,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2022-03-20 | @Mah3Sec | technique | 2FA Bypass Methods: Bypassing 2fa via brute force Bypassing 2fa Via OAuth Bypassing 2fa us | [post](https://x.com/Mah3Sec/status/1505359578493779968) |
 | 2020-12-26 | @payloadartist | writeup | Nice writeup on race condition bugs: Practical Race Condition vulnerabilities in web appli | [post](https://x.com/payloadartist/status/1342891572145258498) |
 
+## Techniques shared by tracked researchers
+
+4 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@bountywriteups](../researchers/bountywriteups.md#race-conditions) (4)

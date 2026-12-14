@@ -70,3 +70,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2019-09-19 | @albinowax | research | My presentation of HTTP Desync Attacks at Global AppSec Amsterdam next week will fe ([write-up](https://globalappsecamsterdam2019.sched.com/event/Teol/http-desync-attacks-smashing-into-the-cell-next-door)) | [post](https://x.com/albinowax/status/1174676930639138816) |
 | 2018-08-02 | @albinowax | writeup | Here are three cool web cache attacks unrelated to my upcoming talk: Web Cache Pois ([write-up](https://media.defcon.org/DEF%20CON%2024/DEF%20CON%2024%20presentations/DEFCON-24-Regilero-Hiding-Wookiees-In-Http.pdf)) | [post](https://x.com/albinowax/status/1024973242124132356) |
 
+## Techniques shared by tracked researchers
+
+6 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@bountywriteups](../researchers/bountywriteups.md#http-request-smuggling--desync) (3), [@_jensec](../researchers/_jensec.md#http-request-smuggling--desync) (1), [@inzo____](../researchers/inzo____.md#http-request-smuggling--desync) (1), [@mdp_sec](../researchers/mdp_sec.md#http-request-smuggling--desync) (1)

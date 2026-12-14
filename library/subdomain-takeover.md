@@ -38,3 +38,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2022-11-23 | @Dinosn | writeup | Fastly Subdomain Takeover $2000 - Bug Bounty Writeup ([write-up](https://infosecwriteups.com/fastly-subdomain-takeover-2000-217bb180730f?source=rss----7b722bfd1b8d---4)) | [post](https://x.com/Dinosn/status/1595300455826980864) |
 | 2022-09-23 | @gokulapap | writeup | Happy securing this program 7th time ! + Severity : P4 + Bug : Subdomain Takeover + | [post](https://x.com/gokulapap/status/1573332747225268226) |
 
+## Techniques shared by tracked researchers
+
+18 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@m0chan98](../researchers/m0chan98.md#subdomain-takeover) (4), [@_godiego__](../researchers/_godiego__.md#subdomain-takeover) (3), [@d00xing](../researchers/d00xing.md#subdomain-takeover) (3), [@_jensec](../researchers/_jensec.md#subdomain-takeover) (1), [@a7mad__n1](../researchers/a7mad__n1.md#subdomain-takeover) (1), [@bountywriteups](../researchers/bountywriteups.md#subdomain-takeover) (1), [@deb_security](../researchers/deb_security.md#subdomain-takeover) (1), [@hacker_](../researchers/hacker_.md#subdomain-takeover) (1), [@n1m0_](../researchers/n1m0_.md#subdomain-takeover) (1), [@Zaddyzaddy](../researchers/Zaddyzaddy.md#subdomain-takeover) (1), [@zonduu1](../researchers/zonduu1.md#subdomain-takeover) (1)

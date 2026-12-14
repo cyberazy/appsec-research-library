@@ -49,3 +49,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2018-10-22 | @japzdivino | writeup | Private Invites All You Can! Another throwback, here is the medium writeup/publication for ([write-up](https://blog.bugbountyhunter.xyz/harvesting-all-private-invites-using-leave-program-fast-tracked-invitation-and-security-email-a01c8b3ce76f)) | [post](https://x.com/japzdivino/status/1054318738349076480) |
 | 2017-09-02 | @securinti | research | Bug bounty tip: check the target company's SlideShare account! Slides often include busine | [post](https://x.com/securinti/status/903927417349263360) |
 
+## Techniques shared by tracked researchers
+
+10 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@a7mad__n1](../researchers/a7mad__n1.md#business-logic-flaws) (5), [@_jensec](../researchers/_jensec.md#business-logic-flaws) (1), [@bountywriteups](../researchers/bountywriteups.md#business-logic-flaws) (1), [@mdp_sec](../researchers/mdp_sec.md#business-logic-flaws) (1), [@Paaastha](../researchers/Paaastha.md#business-logic-flaws) (1), [@suslu7616](../researchers/suslu7616.md#business-logic-flaws) (1)

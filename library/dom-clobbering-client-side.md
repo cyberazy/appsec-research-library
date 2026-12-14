@@ -51,3 +51,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2020-02-06 | @terjanq | learning | Great introduction to DOM Clobbering. What is missing though, is the trick with the <ifram | [post](https://x.com/terjanq/status/1225437959979229184) |
 | 2020-01-14 | @SecurityMB | writeup | Wow, four blog posts of mine are included in the list! - XSS in GMail's AMP4Email via DOM | [post](https://x.com/SecurityMB/status/1217152691081818118) |
 
+## Techniques shared by tracked researchers
+
+3 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@xssdoctor](../researchers/xssdoctor.md#dom-clobbering-and-client-side-attacks) (3)

@@ -23,3 +23,8 @@ Listed by date, author and type. Each title is a short excerpt that identifies t
 | 2020-10-01 | @albinowax | learning | I've designed labs so you can practice numerous HTTP Host header attacks including advance | [post](https://x.com/albinowax/status/1311694037708046341) |
 | 2020-03-01 | @shifa_skh | technique | Use "X-Forwarded-Host" for host header poisoning, sometimes it's work if only host header | [post](https://x.com/shifa_skh/status/1234183792836988929) |
 
+## Techniques shared by tracked researchers
+
+1 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@05__Yash](../researchers/05__Yash.md#host-header-attacks) (1)

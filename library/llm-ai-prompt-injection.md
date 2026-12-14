@@ -100,3 +100,8 @@ Summarizes a study of zero-click indirect prompt injection against Microsoft 365
 
 Introduces garak, an open-source LLM vulnerability scanner. It probes models for prompt injection, jailbreaks, data leakage, hallucination and toxic output, and the post describes it as "nmap for LLMs".
 
+## Techniques shared by tracked researchers
+
+104 more items in the [researcher perspective](../researchers/README.md) map to this class:
+
+[@Zaddyzaddy](../researchers/Zaddyzaddy.md#llm--ai-security-and-prompt-injection) (21), [@rez0__](../researchers/rez0__.md#llm--ai-security-and-prompt-injection) (20), [@aacle_](../researchers/aacle_.md#llm--ai-security-and-prompt-injection) (13), [@mdp_sec](../researchers/mdp_sec.md#llm--ai-security-and-prompt-injection) (12), [@_jensec](../researchers/_jensec.md#llm--ai-security-and-prompt-injection) (8), [@bountywriteups](../researchers/bountywriteups.md#llm--ai-security-and-prompt-injection) (7), [@secseth_](../researchers/secseth_.md#llm--ai-security-and-prompt-injection) (7), [@migtissera](../researchers/migtissera.md#llm--ai-security-and-prompt-injection) (6), [@lostsec_](../researchers/lostsec_.md#llm--ai-security-and-prompt-injection) (3), [@xssdoctor](../researchers/xssdoctor.md#llm--ai-security-and-prompt-injection) (3), [@GodfatherOrwa](../researchers/GodfatherOrwa.md#llm--ai-security-and-prompt-injection) (2), [@_N0xi0us_](../researchers/_N0xi0us_.md#llm--ai-security-and-prompt-injection) (1), [@zseano](../researchers/zseano.md#llm--ai-security-and-prompt-injection) (1)
