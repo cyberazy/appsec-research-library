@@ -177,4 +177,4 @@ tests/          automated checks
 
 ## Author
 
-Hossein Abbasi Sardari ([@cyberazy](https://github.com/cyberazy)): security researcher and bug bounty hunter (HackerOne: `cyberazy`), M.Sc. in Computer Systems Architecture.
+Liam Bennett ([@cyberazy](https://github.com/cyberazy)): security researcher and bug bounty hunter (HackerOne: `cyberazy`), M.Sc. in Computer Systems Architecture.
