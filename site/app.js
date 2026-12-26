@@ -69,6 +69,14 @@ async function start() {
     col.append(bar, '’' + y.slice(2));
     byId('years').prepend(col);
   }
+  const annualCounts = [...counts].sort(([first], [second]) => first.localeCompare(second));
+  byId('year-counts').replaceChildren(...annualCounts.map(([publicationYear, count]) => {
+    const row = element('tr', '');
+    const heading = element('th', publicationYear);
+    heading.scope = 'row';
+    row.append(heading, element('td', count));
+    return row;
+  }));
   const form = document.querySelector('form');
   form.onsubmit = e => e.preventDefault();
   form.oninput = () => { page = 1; render(); };
