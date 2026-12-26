@@ -19,7 +19,17 @@
 <div class="downloads"><a download href="citations.bib">↓ BibTeX</a><a download href="citations.json">↓ JSON</a><a download href="stats.json">↓ Statistics</a></div>
 <p class="participate"><a href="https://github.com/cyberazy/appsec-research-library/issues/new?template=feedback.yml">Share feedback</a> · <a href="https://github.com/cyberazy/appsec-research-library/contribute">Find a first task</a> on GitHub</p>
 </div>
-<figure><figcaption>Sources by publication year</figcaption><div id="years"></div></figure>
+<figure>
+<figcaption>Sources by publication year</figcaption>
+<div id="years"></div>
+<details class="year-counts">
+<summary>View annual source counts</summary>
+<table aria-label="Annual source counts">
+<thead><tr><th scope="col">Year</th><th scope="col">Distinct sources</th></tr></thead>
+<tbody id="year-counts"></tbody>
+</table>
+</details>
+</figure>
 </section>
 <form role="search">
 <label>Title or author<input id="query" type="search" placeholder="Search citations…" maxlength="160"></label>

@@ -20,6 +20,11 @@ figure{margin:0;background:#e6efe6;border-radius:12px;padding:20px}
 .col{flex:1;text-align:center;font:12px/1.75 ui-monospace,monospace;min-width:0}
 .col i{display:block;background:var(--pine);border-radius:3px 3px 0 0;margin:3px auto;width:75%}
 .col:last-child i{background:#b24b2c}
+.year-counts{margin-top:16px}
+.year-counts summary{cursor:pointer;color:var(--pine);font-weight:600}
+.year-counts table{width:100%;margin-top:8px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.year-counts th,.year-counts td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left}
+.year-counts :is(th,td):last-child{text-align:right}
 form{display:grid;grid-template-columns:2fr 1fr 1fr auto;align-items:end;gap:14px;border-block:1px solid var(--line);padding:20px 0}
 label{font-weight:600;font-size:14px;min-width:0}
 input,select,button{display:block;color:inherit;background:white;font:16px system-ui;border:1px solid #879e96;border-radius:6px;padding:0 12px;height:44px}
