@@ -1,0 +1,75 @@
+name: Library
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the initial v1.0.0 release after deployment
+        type: boolean
+        default: false
+  schedule:
+    - cron: '27 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/links.py
+      - run: python scripts/stats.py
+      - run: python scripts/catalog.py
+      - run: node --check site/app.js
+      - name: Audit external documentation
+        if: github.event_name == 'schedule'
+        run: python scripts/links.py --online
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'schedule' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  pages:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule' && github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency: library-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy
+
+  release:
+    needs: pages
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/catalog.py
+      - name: Publish stable bibliography
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -j library-v1.0.0.zip dist/*
+          gh release create v1.0.0 --target "$GITHUB_SHA" --title "AppSec Research Library 1.0.0" --notes-file CHANGELOG.md library-v1.0.0.zip dist/citations.bib dist/citations.json dist/stats.json

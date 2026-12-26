@@ -107,4 +107,4 @@ Library page: [Open redirect](../library/open-redirect.md)
 
 Library page: [Reconnaissance and methodology](../library/recon-methodology.md)
 
-- **Probe /.git/HEAD** (2025-12-12, technique): A short reminder to try `/.git/HEAD` on a target, with a defanged example `https://target[.]com/.git/HEAD`. [source](https://x.com/suslu7616/status/1999579965453369538) | [link 1](https://target[)
+- **Probe /.git/HEAD** (2025-12-12, technique): A short reminder to try `/.git/HEAD` on a target, with a defanged example `https://target[.]com/.git/HEAD`. [source](https://x.com/suslu7616/status/1999579965453369538) | example (unlinked)

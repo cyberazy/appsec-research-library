@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A searchable bibliography of application security research, curated by cyberazy.">
+<title>AppSec Research Library · Citation index</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><strong><span class="mark" aria-hidden="true">▥</span> AppSec Research Library</strong>
+<a href="https://github.com/cyberazy/appsec-research-library">GitHub ↗</a></div></header>
+<main class="wrap">
+<section class="hero">
+<div><small>PUBLIC BIBLIOGRAPHY &nbsp; / &nbsp; V1.0</small>
+<h1>Citation index</h1>
+<p id="intro">Browse citations by title, author or year.</p>
+<div class="downloads"><a download href="citations.bib">↓ BibTeX</a><a download href="citations.json">↓ JSON</a><a download href="stats.json">↓ Statistics</a></div>
+</div>
+<figure><figcaption>Sources by publication year</figcaption><div id="years"></div></figure>
+</section>
+<form role="search">
+<label>Title or author<input id="query" type="search" placeholder="Search citations…" maxlength="160"></label>
+<label>Publication year<select id="year"><option value="">All years</option></select></label>
+<label>Sort by<select id="order"><option value="desc">Newest first</option><option value="asc">Oldest first</option><option value="author">Author A–Z</option></select></label>
+<button type="reset">Reset</button>
+</form>
+<p id="status" role="status">Loading citations…</p>
+<noscript>Enable JavaScript to search, or download the full bibliography above.</noscript>
+<ol id="list"></ol>
+<nav aria-label="Pagination"><button id="prev" disabled>← Previous</button><span id="page"></span><button id="next" disabled>Next →</button></nav>
+</main>
+<footer class="wrap">Curated by <a href="https://github.com/cyberazy">cyberazy</a> · <a href="LICENSE.txt">CC BY 4.0</a> for original metadata. Titles may be excerpts. Check the original before citing. Downloads cover the full index.</footer>
+</body></html>

@@ -6,6 +6,16 @@ A second dimension, the [researcher perspective](researchers/README.md), follows
 
 I maintain this library alongside my own bug bounty work. It is how I track where real-world vulnerability research is heading, which techniques keep recurring across bug classes, and where open research questions remain.
 
+## Citation index
+
+[Browse the bibliography](https://cyberazy.github.io/appsec-research-library/) · [Release downloads](https://github.com/cyberazy/appsec-research-library/releases) · [Data quality](DATA_QUALITY.md)
+
+Search by title or author, filter by year and compare publication counts. The first release contains 716 distinct citations from 737 entries. Download the complete JSON or BibTeX bibliography from the site. Bibliographic metadata is provided for attribution and literature review. Check titles against the original before publication.
+
+To run locally with Python 3.11 or newer, run `python scripts/catalog.py`, then `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. Open http://127.0.0.1:8000/ in a browser. The build uses only the Python standard library.
+
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
 ## Why this library exists
 
 Most practical web security knowledge is published outside academic venues: researcher blogs, conference talks, disclosed bug bounty reports and short technical threads. That knowledge is scattered, short-lived and hard to cite. This repository organizes it the way a literature review would, with a fixed taxonomy, consistent metadata for each entry, a machine-readable dataset and an explicit curation method.
@@ -110,7 +120,9 @@ notes/          in-depth research notes
 data/           entries.csv: one row per library entry
                 researchers.csv: one row per researcher
                 researcher_techniques.csv: one row per researcher item
-scripts/        stats.py: reproduces the corpus statistics
+scripts/        statistics, validation, citation exports and link checks
+site/           static website source
+tests/          automated checks
 ```
 
 ## Dataset schema (`data/entries.csv`)

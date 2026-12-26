@@ -1,0 +1,23 @@
+name: Website or export
+description: Report a usability, accessibility or export problem
+title: "[Library] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Release or page and browser
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected behavior
+      description: Use a public citation or a synthetic example. Remove personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations:
+      required: true

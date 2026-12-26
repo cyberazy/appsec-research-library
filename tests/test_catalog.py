@@ -1,0 +1,82 @@
+import csv
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts import catalog, links
+
+
+class CatalogTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+
+    def table(self, name, lines):
+        path = self.root / (name + '.csv')
+        with path.open('w', newline='', encoding='utf8') as stream:
+            writer = csv.writer(stream)
+            writer.writerow(catalog.FIELDS[name].split())
+            writer.writerows(lines)
+        return list(catalog.read_table(self.root, name))
+
+    def test_bad_rows(self):
+        row = ['topic', 'group', '2026-01-02', 'A', 'paper', 'Title', 'https://example.org', '', 'no']
+        self.assertEqual(len(self.table('entries', [row])), 1)
+        for bad in [row[:-1], row + ['more'], row[:2] + ['2025-02-29'] + row[3:],
+                    row[:-1] + ['true'], row[:6] + ['file:///tmp/x'] + row[7:], row]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.table('entries', [row, bad])
+
+    def test_header(self):
+        (self.root / 'entries.csv').write_text('date,title\n', encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'header'):
+            list(catalog.read_table(self.root, 'entries'))
+
+    def test_reference_consistency(self):
+        for name in catalog.FIELDS:
+            (self.root / (name + '.csv')).write_bytes((catalog.ROOT / 'data' / (name + '.csv')).read_bytes())
+        path = self.root / 'researchers.csv'
+        with path.open(encoding='utf8') as f:
+            rows = list(csv.reader(f))
+        rows[1][4] = '999999'
+        self.table('researchers', rows[1:])
+        with self.assertRaisesRegex(ValueError, 'counts'):
+            catalog.validate(self.root)
+
+    def test_safe_urls(self):
+        for url in ['javascript:alert(1)', '//example.org', 'https://[', 'https://a@b', 'https://a b']:
+            self.assertFalse(catalog.valid_url(url))
+        for url in ['https://localhost/', 'https://github.com.invalid', 'http://github.com']:
+            with self.assertRaises(ValueError):
+                links.status(url)
+
+    def test_links(self):
+        md = self.root / 'doc.md'
+        md.write_text('# About us\n[good](#about-us)\n[bad](missing.md)\n[out](../doc.md)')
+        self.assertEqual(len(links.inspect(self.root)[0]), 2)
+
+    def test_dedup(self):
+        row = dict(title='A & B_{x}', author='A', date='2026-01-01', source_url='https://example.org')
+        result = catalog.citations([row, dict(row, title='Second')])
+        self.assertEqual(len(result), 1)
+        self.assertIn(r'A \& B\_\textbraceleft{}x\textbraceright{}', catalog.bib(result[0]))
+
+    def test_unbalanced_title(self):
+        escaped = catalog.bib_escape("A { B")
+        self.assertEqual(escaped.count('{'), escaped.count('}'))
+
+    def test_outputs(self):
+        catalog.build(self.root)
+        rows = json.loads((self.root / 'citations.json').read_text(encoding='utf8'))
+        stats = json.loads((self.root / 'stats.json').read_text(encoding='utf8'))
+        with (catalog.ROOT / 'data/entries.csv').open(encoding='utf8') as f:
+            urls = {r['source_url'] for r in csv.DictReader(f)}
+        self.assertEqual(urls, {r['url'] for r in rows})
+        self.assertEqual(len(rows), len({r['id'] for r in rows}))
+        self.assertEqual(len(rows), sum(stats['years'].values()))
+        self.assertEqual(len(rows), (self.root / 'citations.bib').read_text(encoding='utf8').count('@misc{'))
+        before = {f.name: f.read_bytes() for f in self.root.iterdir()}
+        catalog.build(self.root)
+        self.assertEqual(before, {f.name: f.read_bytes() for f in self.root.iterdir()})

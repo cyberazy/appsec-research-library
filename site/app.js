@@ -1,0 +1,78 @@
+'use strict';
+const byId = id => document.getElementById(id);
+const query = byId('query'), year = byId('year'), order = byId('order');
+const size = 15;
+let citations = [], page = 1;
+
+function element(tag, text, cls = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = cls;
+  return node;
+}
+
+function render() {
+  const terms = query.value.toLowerCase().trim().split(/\s+/);
+  const hits = citations.filter(row =>
+    row.date.startsWith(year.value) && terms.every(t => row.search.includes(t)));
+  if (order.value === 'asc') hits.reverse();
+  if (order.value === 'author') hits.sort((a,b) => a.author.localeCompare(b.author));
+  const pages = Math.ceil(hits.length / size);
+  const start = (page - 1) * size;
+  byId('list').replaceChildren(...hits.slice(start, start + size).map(row => {
+    const item = element('li', '');
+    const link = element('a', row.title + ' ↗');
+    link.href = row.url;
+    link.rel = 'noreferrer';
+    const source = new URL(row.url).hostname;
+    item.append(element('time', row.date), link, element('div', row.author + '  ·  ' + source, 'meta'));
+    return item;
+  }));
+  byId('status').textContent = hits.length
+    ? `Showing ${start + 1}–${Math.min(start + size, hits.length)} of ${hits.length} sources`
+    : 'No matches. Try a shorter title or reset the filters.';
+  byId('page').textContent = pages ? `${page} / ${pages}` : '';
+  byId('prev').disabled = page <= 1;
+  byId('next').disabled = page >= pages;
+}
+
+async function start() {
+  const response = await fetch('citations.json');
+  if (!response.ok) throw Error('Index unavailable');
+  const rows = await response.json();
+  const counts = new Map(), authors = new Set();
+  for (const row of rows) {
+    if (!['https:', 'http:'].includes(new URL(row.url).protocol)) throw Error('Invalid URL');
+    row.search = (row.title + ' ' + row.author).toLowerCase();
+    authors.add(row.author);
+    const y = row.date.slice(0, 4);
+    counts.set(y, (counts.get(y) || 0) + 1);
+  }
+  citations = rows;
+  byId('intro').textContent = `${rows.length} distinct sources from ${authors.size} authors. Search by title or author and narrow by publication year.`;
+  const peak = Math.max(...counts.values());
+  for (const [y, count] of counts) {
+    year.add(new Option(y, y));
+    const col = element('div', count, 'col');
+    col.title = `${y}: ${count} sources`;
+    const bar = element('i', '');
+    bar.style.height = Math.max(2, 94 * count / peak) + 'px';
+    col.append(bar, '’' + y.slice(2));
+    byId('years').prepend(col);
+  }
+  const form = document.querySelector('form');
+  form.onsubmit = e => e.preventDefault();
+  form.oninput = () => { page = 1; render(); };
+  form.onreset = () => { page = 1; requestAnimationFrame(render); };
+  for (const [id, delta] of [['next', 1], ['prev', -1]]) {
+    byId(id).onclick = () => {
+      page += delta;
+      render();
+      byId('status').scrollIntoView();
+    };
+  }
+  render();
+}
+start().catch(() => {
+  byId('status').textContent = 'Could not load the index. Reload this page or download the bibliography.';
+});

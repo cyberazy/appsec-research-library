@@ -1,0 +1,20 @@
+name: Citation correction
+description: Report a broken reference, incorrect attribution or duplicated record
+title: "[Citation] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use SECURITY.md for sensitive corrections. Include public information only."
+  - type: input
+    id: record
+    attributes:
+      label: File and row, or citation key
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change and why?
+      description: Include a public source or a verification date where possible.
+    validations:
+      required: true

@@ -35,7 +35,7 @@ Library page: [Cross-site scripting](../library/xss.md)
 Library page: [SQL injection](../library/sqli.md)
 
 - **Medium write-up: full SQLi with a server-side / WAF bypass** (2026-02-03, technique): He linked a public Medium article described as a full SQL injection with a new technique for bypassing server-side checks and a WAF. [source](https://x.com/a7mad__n1/status/2018538741955207335) | [link 1](https://medium.com/@a7madhacck/how-i-got-a-by-discovring-a-critical-sql-injecation-vulnerability-in-a-public-bug-bounty-98c684d7eab0)
-- **Medium: SQLi with WAF bypass** (2026-02-03, writeup): See [sqli.md](sqli.md) for the public article link. [source](https://x.com/a7mad__n1/status/2018538741955207335)
+- **Medium: SQLi with WAF bypass** (2026-02-03, writeup): See `sqli.md` for the public article link. [source](https://x.com/a7mad__n1/status/2018538741955207335)
 - **POST-based SQLi** (2024-08-15, technique): He reported a SQLi on a POST request. The request details were not in the recovered text (Telegram write-up plus a screenshot). [source](https://x.com/a7mad__n1/status/1824086794255704496)
 - **PHP endpoints: test id and list[select]** (2023-09-28, technique): When the target is PHP, he recommended hitting `.php` endpoints and testing the parameters `id` and `list[select]` for SQL injection. [source](https://x.com/a7mad__n1/status/1707218220250235282)
 

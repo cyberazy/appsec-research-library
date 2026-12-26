@@ -1,0 +1,32 @@
+# Contributing to the library
+
+Help readers verify a citation, correct attribution, repair an internal link or improve accessibility. Search existing issues first. Small corrections can go straight to a pull request.
+
+## Editorial checklist
+
+1. Identify the source by its public URL and the affected CSV row or Markdown page. Explain what you verified and when. Keep the original URL when adding a replacement or archive.
+2. Use public bibliographic metadata. Credit the original author, keep excerpts short and write annotations in your own words. Do not copy articles, private reports, credentials, personal contact data or exploit material.
+3. Edit the UTF-8 CSV and corresponding reading page together. Keep the header order, quote fields containing commas, use ISO dates and lowercase yes/no flags. Separate related URLs with spaces. Researcher items can omit a date or summary if unavailable.
+4. Reconcile researcher handles, counts, first and last known dates and library membership. Update any affected README counts with the statistics script. Multiple classifications of the same URL are allowed. The first entry supplies its exported metadata.
+5. For a correction or removal involving private information, use the [private contact route](SECURITY.md). Do not reproduce the affected material in an issue.
+
+## Local checks
+
+Use Python 3.11+ and a recent Node.js. From the repository root run
+
+```sh
+python scripts/stats.py
+python -m unittest discover -s tests -v
+python scripts/catalog.py
+python scripts/links.py
+node --check site/app.js
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open http://127.0.0.1:8000/ and check search, reset, keyboard navigation, the narrow layout and both citation downloads. Generated files belong in the build output only. The site has no tracking, package install or third-party scripts.
+
+## Review and release
+
+Include the purpose, evidence and checks run in your PR. Note any limitations. The maintainer verifies attribution, license compatibility, links and generated artifacts before merging. See [the conduct guidelines](CODE_OF_CONDUCT.md).
+
+For a release, update the changelog and version label, run checks on the final commit, then tag that commit with a semantic version. Publish the contents of the fresh build as a zip plus the citation and statistics files. Verify the deployed index and downloads. Use a patch for corrections, a minor version for compatible additions and a major version for incompatible export changes.
