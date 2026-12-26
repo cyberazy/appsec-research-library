@@ -6,6 +6,8 @@ Search by title or author, filter by year and compare publication counts. The fi
 
 **Help improve the index.** [Share a reader experience](https://github.com/cyberazy/appsec-research-library/issues/new?template=feedback.yml) or select **Suggest a correction** beside any citation. For a first contribution, [browse open starter tasks](https://github.com/cyberazy/appsec-research-library/contribute).
 
+[Site view history](https://hits.sh/cyberazy.github.io/appsec-research-library/) counts requests for the Hits.sh badge on the published catalogue, separately from GitHub repository traffic. The badge uses a fixed URL with no referrer, search terms or visitor IDs. See the [counter privacy policy](https://hits.sh/privacy/). Counts start at installation and are approximate. Reloads and bots can add views, while blocking and caching can hide them. These are not unique visitor counts.
+
 ## About the collection
 
 An annotated, taxonomy-driven bibliography of offensive web and application security research. It covers 737 entries from 276 researchers and practitioners, published between 2016 and 2026 and grouped into 35 vulnerability classes under 7 research themes.

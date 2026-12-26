@@ -82,6 +82,19 @@ async function start() {
   }
   render();
 }
+// One request per published page load, independent of search and pagination.
+function showViews() {
+  const link = byId('views');
+  if (!link || location.origin !== 'https://cyberazy.github.io' ||
+      !/^\/appsec-research-library\/(index\.html)?$/.test(location.pathname)) return;
+  const badge = new Image();
+  badge.alt = 'Page views today and in total';
+  badge.referrerPolicy = 'no-referrer';
+  badge.onload = () => link.prepend(badge);
+  badge.src = 'https://hits.sh/cyberazy.github.io/appsec-research-library.svg?view=today-total&label=Views%20today%20%2F%20total&color=096454';
+}
+
 start().catch(() => {
   byId('status').textContent = 'Could not load the index. Reload this page or download the bibliography.';
 });
+showViews();
