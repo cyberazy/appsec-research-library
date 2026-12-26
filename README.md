@@ -1,5 +1,13 @@
 # AppSec Research Library
 
+[Browse the bibliography](https://cyberazy.github.io/appsec-research-library/) · [Release downloads](https://github.com/cyberazy/appsec-research-library/releases) · [Data quality](DATA_QUALITY.md)
+
+Search by title or author, filter by year and compare publication counts. The first release contains 716 distinct citations from 737 entries. Download the complete JSON or BibTeX bibliography from the site. Bibliographic metadata is provided for attribution and literature review. Check titles against the original before publication.
+
+**Help improve the index.** [Share a reader experience](https://github.com/cyberazy/appsec-research-library/issues/new?template=feedback.yml) or select **Suggest a correction** beside any citation. For a first contribution, [browse open starter tasks](https://github.com/cyberazy/appsec-research-library/contribute).
+
+## About the collection
+
 An annotated, taxonomy-driven bibliography of offensive web and application security research. It covers 737 entries from 276 researchers and practitioners, published between 2016 and 2026 and grouped into 35 vulnerability classes under 7 research themes.
 
 A second dimension, the [researcher perspective](researchers/README.md), follows 31 public bug bounty and security researchers and indexes 873 techniques, tools and write-ups they shared (2015 to 2026), each summarised in my own words and mapped onto the same taxonomy.
@@ -7,10 +15,6 @@ A second dimension, the [researcher perspective](researchers/README.md), follows
 I maintain this library alongside my own bug bounty work. It is how I track where real-world vulnerability research is heading, which techniques keep recurring across bug classes, and where open research questions remain.
 
 ## Citation index
-
-[Browse the bibliography](https://cyberazy.github.io/appsec-research-library/) · [Release downloads](https://github.com/cyberazy/appsec-research-library/releases) · [Data quality](DATA_QUALITY.md)
-
-Search by title or author, filter by year and compare publication counts. The first release contains 716 distinct citations from 737 entries. Download the complete JSON or BibTeX bibliography from the site. Bibliographic metadata is provided for attribution and literature review. Check titles against the original before publication.
 
 To run locally with Python 3.11 or newer, run `python scripts/catalog.py`, then `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. Open http://127.0.0.1:8000/ in a browser. The build uses only the Python standard library.
 

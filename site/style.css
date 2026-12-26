@@ -45,3 +45,6 @@ li{display:block}li a,time{display:block}
 figure{padding:12px}#years{gap:1px}.col{font-size:11px}
 .bar{font-size:14px}button,select{padding:0 7px;font-size:14px}
 }
+.participate{font-size:15px;margin-bottom:0}
+.correction{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:14px}
+.correction a{color:var(--pine);font:inherit;text-decoration:underline;line-height:1.8}

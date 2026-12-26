@@ -1,0 +1,21 @@
+name: Reader feedback
+description: Tell us about using the catalogue for a real task
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: "This post will be public. Leave out personal details, private research and sensitive information. Use the citation correction form for a specific record."
+  - type: input
+    id: task
+    attributes:
+      label: What were you trying to do?
+      placeholder: "For example, import a reading list into a reference manager"
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What worked or got in the way?
+      description: A short example is enough. Include a suggested improvement if you have one.
+    validations:
+      required: true

@@ -2,6 +2,12 @@
 
 Help readers verify a citation, correct attribution, repair an internal link or improve accessibility. Search existing issues first. Small corrections can go straight to a pull request.
 
+## Your first contribution
+
+- **Check one citation without installing anything.** Open the [index](https://cyberazy.github.io/appsec-research-library/), compare one record with its original publication and choose **Suggest a correction** if you find an error. Check that the citation key is in the form. Include the public evidence and what should change. For private matters use [SECURITY.md](SECURITY.md).
+- **Share a reading workflow.** [Tell us what happened](https://github.com/cyberazy/appsec-research-library/issues/new?template=feedback.yml) when you searched for a source or imported the bibliography. A sentence about your goal and one about the result are enough.
+- **Make a small pull request.** Pick an [open starter task](https://github.com/cyberazy/appsec-research-library/contribute), check for an existing PR, then link your change to the issue and describe how you verified it. Documentation and accessibility improvements are welcome.
+
 ## Editorial checklist
 
 1. Identify the source by its public URL and the affected CSV row or Markdown page. Explain what you verified and when. Keep the original URL when adding a replacement or archive.

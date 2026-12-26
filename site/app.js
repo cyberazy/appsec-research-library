@@ -26,6 +26,15 @@ function render() {
     link.rel = 'noreferrer';
     const source = new URL(row.url).hostname;
     item.append(element('time', row.date), link, element('div', row.author + '  ·  ' + source, 'meta'));
+    const correction = element('a', 'Suggest a correction');
+    const params = new URLSearchParams({
+      template: 'citation.yml', record: row.id, title: '[Citation] ' + row.id
+    });
+    correction.href = 'https://github.com/cyberazy/appsec-research-library/issues/new?' + params;
+    correction.setAttribute('aria-label', 'Suggest a correction for ' + row.title);
+    const details = element('div', '', 'correction');
+    details.append(element('code', row.id), correction);
+    item.append(details);
     return item;
   }));
   byId('status').textContent = hits.length
