@@ -29,7 +29,11 @@ node --check site/app.js
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open http://127.0.0.1:8000/ and check search, reset, keyboard navigation, the narrow layout and both citation downloads. Generated files belong in the build output only. The site has no tracking, package install or third-party scripts.
+Open http://127.0.0.1:8000/ and check search, reset, keyboard navigation, the narrow layout and both citation downloads. Generated files belong in the build output only. The site requires no package installation and loads no third-party scripts.
+
+Local previews do not request the Hits.sh badge. `showViews()` in `site/app.js` creates the badge image once per page load only at the published origin `https://cyberazy.github.io`, on `/appsec-research-library/` or `/appsec-research-library/index.html`, with the view-history link present. The image uses a fixed URL with no referrer. Search and pagination do not request it again. The counter approximates badge requests, not unique visitors: reloads and bots can increase it, while blocking and caching can hide requests.
+
+To verify the local behavior, open the browser's Network panel, reload the localhost page and filter for `hits.sh`. Search the index and change pages; no badge image request should appear. Do not open the external view-history or counter-privacy links during this check.
 
 ## Review and release
 
