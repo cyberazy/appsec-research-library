@@ -54,3 +54,14 @@ figure{padding:12px}#years{gap:1px}.col{font-size:11px}
 .participate{font-size:15px;margin-bottom:0}
 .correction{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:14px}
 .correction a{color:var(--pine);font:inherit;text-decoration:underline;line-height:1.8}
+
+@media (prefers-color-scheme:dark){
+:root{color-scheme:dark;--ink:#e4f3ef;--pine:#83e3c6;--line:#536d68;--muted:#b2cac4}
+body{background:#10201f}
+header{background:#122f35}
+figure,input,select{background:#1b3532}
+.col:last-child i{background:#ffa484}
+button{color:#10201f}
+button:disabled{background:var(--muted);border-color:var(--muted);opacity:1}
+:focus-visible{outline-color:#ffa484}
+}
