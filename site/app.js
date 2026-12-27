@@ -85,7 +85,9 @@ async function start() {
     byId(id).onclick = () => {
       page += delta;
       render();
-      byId('status').scrollIntoView();
+      const status = byId('status');
+      status.focus({ preventScroll: true });
+      status.scrollIntoView();
     };
   }
   render();
