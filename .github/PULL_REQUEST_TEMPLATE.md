@@ -2,6 +2,10 @@
 
 ## Evidence or source of the correction
 
+## Review focus
+
+What should a reviewer check first? Give one example of expected behavior and one case that should fail. For documentation, link the claim to its source. Use synthetic data for examples.
+
 ## Verification
 
 - [ ] I checked attribution and removed private or sensitive material.
@@ -12,5 +16,7 @@
 - [ ] I have permission to contribute this material under the repository license.
 - [ ] I added tests for major features and regression tests for fixes, or explained any exceptions.
 - [ ] I checked the [review checklist](../GOVERNANCE.md#review-checklist) and updated affected security assumptions.
+
+List the commands you ran, outcomes and anything you could not verify. Do not paste credentials or private logs.
 
 ## Remaining limitations
