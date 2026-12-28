@@ -1,7 +1,9 @@
 import csv
 import json
+import re
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 
 from scripts import catalog, links
@@ -82,7 +84,10 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(urls, {r['url'] for r in rows})
         self.assertEqual(len(rows), len({r['id'] for r in rows}))
         self.assertEqual(len(rows), sum(stats['years'].values()))
-        self.assertEqual(len(rows), (self.root / 'citations.bib').read_text(encoding='utf8').count('@misc{'))
+        bib_text = (self.root / 'citations.bib').read_text(encoding='utf8')
+        self.assertEqual(len(rows), bib_text.count('@misc{'))
+        bib_keys = re.findall(r'^@misc\{([^,]+),', bib_text, flags=re.MULTILINE)
+        self.assertEqual(Counter(r['id'] for r in rows), Counter(bib_keys))
         before = {f.name: f.read_bytes() for f in self.root.iterdir()}
         catalog.build(self.root)
         self.assertEqual(before, {f.name: f.read_bytes() for f in self.root.iterdir()})
