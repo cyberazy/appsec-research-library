@@ -1,0 +1,55 @@
+name: Extended static analysis
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Extended CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      # Default setup owns the Security tab. Keep this additional analysis local.
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          output: ${{ runner.temp }}/extended
+          upload: never
+          upload-database: false
+      - name: Check reports and list rule IDs without source excerpts
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import json, os, re
+          from collections import Counter
+          from pathlib import Path
+          reports = Path(os.environ["RUNNER_TEMP"]) / "extended"
+          runs = [run for path in reports.glob("*.sarif")
+                  for run in json.loads(path.read_text(encoding="utf-8"))["runs"]]
+          if not runs or any("results" not in run for run in runs):
+              raise SystemExit("Missing CodeQL results")
+          hits = Counter(item.get("ruleId", "unknown") for run in runs for item in run["results"])
+          print(f"CodeQL findings: {sum(hits.values())}")
+          for rule, count in sorted(hits.items()):
+              print(re.sub(r"[^a-zA-Z0-9_./-]", "_", rule), count)
+          if hits:
+              raise SystemExit("Review findings locally with the security-extended suite")
+          PY
