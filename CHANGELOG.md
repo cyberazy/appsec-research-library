@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-28
+
+- Follow the system dark theme, provide a table of annual source counts and return keyboard focus to the results status after pagination.
+- Validate citation records before rendering. Add links for corrections, feedback and first contributions. The published index requests a Hits badge without a referrer.
+- Add generated test cases, accessibility regression checks, automated style checks and extended CodeQL analysis.
+- Publish signed build provenance for `library-v1.1.0.zip`, `citations.json`, `citations.bib` and `stats.json`. Use the [verification instructions](CONTRIBUTING.md#review-and-release) with `provenance.sigstore.json`. The signature covers the four listed files, not GitHub's automatic source archives.
+
 ## 1.0.0 — 2026-12-26
 
 First versioned publication of the bibliography.
