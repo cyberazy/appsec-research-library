@@ -1,4 +1,5 @@
 """Deterministic generated CSV examples for the offline catalogue reader."""
+
 import csv
 import random
 import tempfile
@@ -17,8 +18,17 @@ class CsvProperties(unittest.TestCase):
             path = root / 'entries.csv'
             for case in range(300):
                 title = 'T' + ''.join(rng.choices(alphabet, k=rng.randrange(100)))
-                row = ['topic', 'group', '2026-01-02', 'Author', 'paper', title,
-                       'https://example.org/', '', 'yes']
+                row = [
+                    'topic',
+                    'group',
+                    '2026-01-02',
+                    'Author',
+                    'paper',
+                    title,
+                    'https://example.org/',
+                    '',
+                    'yes',
+                ]
                 with self.subTest(case=case):
                     with path.open('w', encoding='utf-8-sig', newline='') as stream:
                         writer = csv.writer(stream)

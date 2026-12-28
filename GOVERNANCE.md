@@ -20,3 +20,12 @@ Contributors supply public evidence, respect [the conduct policy](CODE_OF_CONDUC
 ## Continuity
 
 A second maintainer with release and recovery access has not been established by this policy. Public clones preserve the data and build instructions. They do not restore administrative access. For a planned handover, agree on a successor publicly, grant only the needed roles, rehearse a build and recovery, then review access and revoke obsolete grants. Never exchange personal tokens.
+
+### Recovery rehearsal
+
+The target is seven days from loss of a maintainer. Until a second authorized person completes this exercise the target remains unverified.
+
+1. Within 24 hours, the backup maintainer checks access from their own account, acknowledges open issues and confirms access to private reports without copying them into public issues.
+2. By day three, triage a sample issue and process a small reviewed change through normal CI. If blocked, contact the repository owner or platform support through official recovery channels. Record the missing permission without sharing credentials.
+3. By day seven, build from the merged commit, verify the signed artifacts and confirm release permissions. Rehearse publication in a test repository with equivalent permissions. Do not publish a production release for practice.
+4. Record the date, participants, elapsed time and unresolved blockers. Repeat after access changes. A public fork alone does not demonstrate recovery of the original project.

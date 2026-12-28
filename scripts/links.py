@@ -1,8 +1,8 @@
 """Check internal Markdown links and optionally check trusted documentation hosts."""
+
 import argparse
 import http.client
 import re
-from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 if __package__:

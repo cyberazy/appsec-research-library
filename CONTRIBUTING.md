@@ -91,3 +91,29 @@ gh attestation verify citations.json --repo cyberazy/appsec-research-library --b
 ```
 
 `provenance.intoto.jsonl` contains the signed in-toto envelope. Keep the Sigstore bundle for certificate and transparency log evidence. Release `v1.0.0` predates this workflow.
+
+## Style checks
+
+[Code style](.github/workflows/style.yml) runs on pull requests and pushes to main. Fix failures before merging. On Linux x86-64, use a fresh Python 3.12 virtual environment and Node 22 from the repository root.
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r requirements-lint.txt
+ruff check scripts tests
+ruff format --check scripts tests
+npm ci --prefix tests/fuzz --ignore-scripts --no-audit --no-fund
+tests/fuzz/node_modules/.bin/biome ci site tests
+```
+
+On other platforms install the same Ruff version using a compatible distribution. The pinned wheel hash is for CI. [Ruff](ruff.toml) checks Python and [Biome](biome.json) checks JavaScript. Review any formatter edits before committing. Limit exceptions to a specific rule and line, explain the external constraint inline and call it out in the PR. The test harness preserves the browser URL global and the Istanbul coverage key.
+
+## Regression tracking
+
+For each defect, add a test that fails without the fix or explain why automation is impractical. Review merged fixes over the preceding six months and update this list at release time. Count distinct fixes, not test cases.
+
+| Change | Automated evidence |
+| --- | --- |
+| [Pagination focus](https://github.com/cyberazy/appsec-research-library/pull/9) | [UI tests](tests/fuzz/search.test.js) check the focusable status element, focus calls and page ranges in both directions. This simulates the DOM and does not test speech output. |
+| [Malformed catalogue entries](https://github.com/cyberazy/appsec-research-library/pull/20) | [UI tests](tests/fuzz/search.test.js) check rejection before rendering. |
+| [fast-check import migration](https://github.com/cyberazy/appsec-research-library/pull/18) | Existing tests exercise the import. Count this as uncovered if treated as a fix. |
+
+Through this review, two of three changes have dedicated tests even counting the dependency migration. New features and documentation are excluded. The [annual totals feature](https://github.com/cyberazy/appsec-research-library/pull/3) also has a test for chronology, counts and row headings.
