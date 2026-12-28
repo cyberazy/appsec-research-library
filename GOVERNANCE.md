@@ -17,6 +17,12 @@ Contributors supply public evidence, respect [the conduct policy](CODE_OF_CONDUC
 - Read the latest verify and extended analysis results. Request changes for reproducible defects. Recheck the latest commit after fixes and record an approval only after reviewing it.
 - Seek independent review for changes to deployment, signing or access. The owner can merge after required CI succeeds. For self-authored changes, record checks and outstanding risks without claiming independent approval.
 
+## Maintenance routine
+
+- Weekly, triage new reports and check open contributions for unanswered questions or failed checks. Link a reproducible example to the relevant issue. Close a report only when the outcome is documented.
+- For changes to signing, deployment or permissions, invite a contributor familiar with the affected area to review the current revision. Explain the specific decision that needs review. Keep review voluntary and record any unreviewed risk in the PR.
+- After a release, verify the published files against the tagged commit using the [release instructions](CONTRIBUTING.md#review-and-release). Check the [Scorecard report](https://scorecard.dev/viewer/?uri=github.com/cyberazy/appsec-research-library) timestamp against the release time. If the report predates publication, check the next scheduled run before diagnosing missing signatures.
+
 ## Continuity
 
 A second maintainer with release and recovery access has not been established by this policy. Public clones preserve the data and build instructions. They do not restore administrative access. For a planned handover, agree on a successor publicly, grant only the needed roles, rehearse a build and recovery, then review access and revoke obsolete grants. Never exchange personal tokens.

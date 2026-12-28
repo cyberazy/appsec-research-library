@@ -8,6 +8,14 @@ Help readers verify a citation, correct attribution, repair an internal link or 
 - **Share a reading workflow.** [Tell us what happened](https://github.com/cyberazy/appsec-research-library/issues/new?template=feedback.yml) when you searched for a source or imported the bibliography. A sentence about your goal and one about the result are enough.
 - **Make a small pull request.** Pick an [open starter task](https://github.com/cyberazy/appsec-research-library/contribute), check for an existing PR, then link your change to the issue and describe how you verified it. Documentation and accessibility improvements are welcome.
 
+## Review a change
+
+[Open pull requests](https://github.com/cyberazy/appsec-research-library/pulls) are another way to contribute. No write access is needed. Pick a change in an area you know, such as citation exports, keyboard navigation or build provenance.
+
+1. Read the linked issue and the [review checklist](GOVERNANCE.md#review-checklist). Check the diff before running code. Use an isolated environment without credentials for unfamiliar changes.
+2. Check one example and one edge case. For a citation correction, compare the record with the original publication. For a workflow change, compare the triggers and permissions with the previous version.
+3. In **Files changed**, choose **Review changes**. Mention the commit, what you checked and any limits. Use **Comment** for partial feedback, **Request changes** for a blocking defect or **Approve** when satisfied with the change. Report sensitive findings through [SECURITY.md](SECURITY.md).
+
 ## Editorial checklist
 
 1. Identify the source by its public URL and the affected CSV row or Markdown page. Explain what you verified and when. Keep the original URL when adding a replacement or archive.
@@ -74,7 +82,7 @@ For Python use four spaces, snake_case functions and explicit imports. For JavaS
 
 The build uses the Python standard library. Test dependencies are recorded in [the npm lockfile](tests/fuzz/package-lock.json). [Dependabot](.github/dependabot.yml) checks actions and test dependencies weekly. Review advisories for reachability, update affected dependencies and rerun both test suites. Record the reason when a finding does not apply.
 
-[Extended CodeQL](.github/workflows/codeql.yml) checks Python and JavaScript on PRs, pushes to main and weekly. The log shows rule identifiers and counts. Use the same revision and security-extended suite locally to investigate. Default setup handles the Security tab. Report sensitive findings privately.
+[Extended CodeQL](.github/workflows/codeql.yml) checks Python and JavaScript on PR open, update, reopen and transition from draft to ready, on pushes to main and weekly. The log shows rule identifiers and counts. Use the same revision and security-extended suite locally to investigate. Default setup handles the Security tab. Report sensitive findings privately.
 
 ## Review and release
 
