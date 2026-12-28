@@ -75,6 +75,30 @@ class CatalogTests(unittest.TestCase):
         escaped = catalog.bib_escape("A { B")
         self.assertEqual(escaped.count('{'), escaped.count('}'))
 
+    def test_bib_url_braces(self):
+        braced = dict(
+            id='appsec0000000000000001',
+            title='Synthetic Braces',
+            author='Example Author',
+            date='2026-01-01',
+            url='https://example.org/items/{id}?q=a%20b&tag={v}',
+        )
+        ordinary = dict(
+            id='appsec0000000000000002',
+            title='Ordinary URL',
+            author='Example Author',
+            date='2026-01-02',
+            url='https://example.org/articles/plain?page=2',
+        )
+        self.assertIn(
+            '  url = {https://example.org/items/%7Bid%7D?q=a%20b&tag=%7Bv%7D},',
+            catalog.bib(braced).splitlines(),
+        )
+        self.assertIn(
+            '  url = {https://example.org/articles/plain?page=2},',
+            catalog.bib(ordinary).splitlines(),
+        )
+
     def test_outputs(self):
         catalog.build(self.root)
         rows = json.loads((self.root / 'citations.json').read_text(encoding='utf8'))
