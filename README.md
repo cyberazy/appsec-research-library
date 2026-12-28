@@ -2,6 +2,10 @@
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cyberazy/appsec-research-library/badge)](https://scorecard.dev/viewer/?uri=github.com/cyberazy/appsec-research-library)
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18908/badge)](https://www.bestpractices.dev/en/projects/18908/passing)
+
+[Architecture and threat model](ARCHITECTURE.md) · [Governance and review](GOVERNANCE.md) · [Local setup](CONTRIBUTING.md#local-checks)
+
 [Browse the bibliography](https://cyberazy.github.io/appsec-research-library/) · [Release downloads](https://github.com/cyberazy/appsec-research-library/releases) · [Data quality](DATA_QUALITY.md)
 
 Search by title or author, filter by year and compare publication counts. The first release contains 716 distinct citations from 737 entries. Download the complete JSON or BibTeX bibliography from the site. Bibliographic metadata is provided for attribution and literature review. Check titles against the original before publication.
