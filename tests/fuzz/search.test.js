@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 import { Script } from 'node:vm';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 const app = new Script(readFileSync(new URL('../../site/app.js', import.meta.url), 'utf8'));
 
