@@ -1,5 +1,7 @@
 # AppSec Research Library
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cyberazy/appsec-research-library/badge)](https://scorecard.dev/viewer/?uri=github.com/cyberazy/appsec-research-library)
+
 [Browse the bibliography](https://cyberazy.github.io/appsec-research-library/) · [Release downloads](https://github.com/cyberazy/appsec-research-library/releases) · [Data quality](DATA_QUALITY.md)
 
 Search by title or author, filter by year and compare publication counts. The first release contains 716 distinct citations from 737 entries. Download the complete JSON or BibTeX bibliography from the site. Bibliographic metadata is provided for attribution and literature review. Check titles against the original before publication.
@@ -172,7 +174,7 @@ tests/          automated checks
 ## Copyright and licensing
 
 - All original content belongs to its authors. This repository does **not** republish third-party articles or posts. It contains bibliographic metadata, short identifying excerpts, my own summaries and links to the originals.
-- My own annotations, notes, taxonomy and dataset are licensed under [CC BY 4.0](LICENSE).
+- The original annotations, notes, taxonomy, dataset, site code, scripts and tests are licensed under [CC BY 4.0](LICENSE). Third-party dependencies retain their own licenses.
 - If you are an author and want an entry corrected or removed, please contact me.
 
 ## Author

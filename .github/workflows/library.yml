@@ -6,9 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the initial v1.0.0 release after deployment
+        description: Publish a new signed release after deployment
         type: boolean
         default: false
+      tag:
+        description: New release tag (vMAJOR.MINOR.PATCH), required for publication
+        type: string
+        required: false
   schedule:
     - cron: '27 6 * * 1'
 
@@ -30,7 +34,13 @@ jobs:
       - run: python scripts/links.py
       - run: python scripts/stats.py
       - run: python scripts/catalog.py
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
       - run: node --check site/app.js
+      - run: npm ci --prefix tests/fuzz --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix tests/fuzz test
       - name: Audit external documentation
         if: github.event_name == 'schedule'
         run: python scripts/links.py --online
@@ -55,21 +65,83 @@ jobs:
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         id: deploy
 
-  release:
+  provenance:
     needs: pages
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Package the catalogue
+        env:
+          TAG: ${{ inputs.tag }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          set -euo pipefail
+          version="$GITHUB_SHA"
+          if [[ "$PUBLISH" == true ]]; then
+            [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
+            version="$TAG"
+          fi
+          python scripts/catalog.py
+          mkdir release
+          zip -jq "release/library-$version.zip" dist/*
+          cp dist/citations.bib dist/citations.json dist/stats.json release/
+      - name: Sign SLSA build provenance
+        id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: 'release/*'
+          create-storage-record: false
+      - name: Verify every signed subject and export the in-toto envelope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          for file in release/*; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" \
+              --source-digest "$GITHUB_SHA" --bundle "$BUNDLE"
+          done
+          cp "$BUNDLE" release/provenance.sigstore.json
+          jq -ce '.dsseEnvelope' "$BUNDLE" > release/provenance.intoto.jsonl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: signed-library
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: provenance
     if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          persist-credentials: false
-      - run: python3 scripts/catalog.py
-      - name: Publish stable bibliography
+          name: signed-library
+          path: release
+      - name: Publish the verified build under a new tag
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
         run: |
-          zip -j library-v1.0.0.zip dist/*
-          gh release create v1.0.0 --target "$GITHUB_SHA" --title "AppSec Research Library 1.0.0" --notes-file CHANGELOG.md library-v1.0.0.zip dist/citations.bib dist/citations.json dist/stats.json
+          set -euo pipefail
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent; then
+            echo "Tag already exists" >&2
+            exit 1
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "AppSec Research Library $TAG" --generate-notes release/*
