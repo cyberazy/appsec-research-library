@@ -50,6 +50,22 @@ It checks page boundaries, ordering, filters and reset-to-first-page behavior ac
 Set `FC_SEED` to the seed printed by fast-check to repeat a failure. The browser build has no npm dependency.
 Include a regression test with a bug fix and tests for new behavior. Explain any exceptions in the pull request.
 
+## Measuring statement coverage
+
+Run the standard setup above first, including the catalogue build and npm ci. The normal tests need no coverage tools. To measure all three Python scripts and the browser renderer on Linux, use a temporary tools directory outside the checkout.
+
+```sh
+tools=$(mktemp -d)
+python -m venv "$tools/env"
+"$tools/env/bin/python" -m pip install coverage==7.18.1
+COVERAGE_FILE="$tools/data" "$tools/env/bin/python" -W error -m coverage run --source=scripts -m unittest discover -s tests
+COVERAGE_FILE="$tools/data" "$tools/env/bin/python" -m coverage report -m --fail-under=80
+npm install --prefix "$tools" --ignore-scripts --no-audit --no-fund istanbul-lib-instrument@6.0.3
+NODE_PATH="$tools/node_modules" CATALOG_COVERAGE=1 CHECK_BUILT_INDEX=1 node --throw-deprecation --test tests/fuzz/search.test.js
+```
+
+The browser tests share Istanbul statement counters across simulated pages and check the 80% target. The built-index check feeds the real export to the renderer. CI runs this check on every build, with no instrumentation. These measurements cover production source statements, not browser compatibility, branch coverage or external websites.
+
 ## Change requirements
 
 Only submit material you have the right to contribute under the repository license. Keep code, tests and documentation current in the same change. Major features require automated tests. Bug fixes should include a regression test that fails before the fix. Explain any exception and how the behavior was checked.

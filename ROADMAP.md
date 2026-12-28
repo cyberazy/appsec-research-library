@@ -2,6 +2,12 @@
 
 The maintainer prioritizes corrections and accessibility before adding new features.
 
+## Scope for January through December 2027
+
+Keep the library usable as a static, downloadable reference. During the first half of the year, prioritize source verification, keyboard access and validation of imported records. In the second half, revisit identifiers and coverage reports using reader feedback. Review priorities quarterly in the issue tracker. Dates describe planning windows, not release commitments.
+
+This plan excludes hosting copies of linked articles, collecting credentials, running scans of cited sites, adding reader accounts and storing search histories. A proposal that changes these boundaries requires a public design discussion and an update to the [threat model](ARCHITECTURE.md).
+
 ## Next
 
 - Verify five placeholder references in the original researcher table. Replace only when an original source confirms the citation. Remove obsolete exceptions from validation.
