@@ -10,7 +10,7 @@
 
 Search by title or author, filter by year and compare publication counts. The first release contains 716 distinct citations from 737 entries. Download the complete JSON or BibTeX bibliography from the site. Bibliographic metadata is provided for attribution and literature review. Check titles against the original before publication.
 
-**Help improve the index.** [Share a reader experience](https://github.com/cyberazy/appsec-research-library/issues/new?template=feedback.yml) or select **Suggest a correction** beside any citation. For a first contribution, [browse open starter tasks](https://github.com/cyberazy/appsec-research-library/contribute).
+**Help improve the index.** [Share a reader experience](https://github.com/cyberazy/appsec-research-library/issues/new?template=feedback.yml) or select **Suggest a correction** beside any citation. [Choose a task by skill](CONTRIBUTING.md#choose-a-contribution) or [browse open starter tasks](https://github.com/cyberazy/appsec-research-library/contribute). You can contribute without writing code by testing an import, checking a title or documenting how the site works with your screen reader.
 
 [Site view history](https://hits.sh/cyberazy.github.io/appsec-research-library/) counts requests for the Hits.sh badge on the published catalogue, separately from GitHub repository traffic. The badge uses a fixed URL with no referrer, search terms or visitor IDs. See the [counter privacy policy](https://hits.sh/privacy/). Counts start at installation and are approximate. Reloads and bots can add views, while blocking and caching can hide them. These are not unique visitor counts.
 

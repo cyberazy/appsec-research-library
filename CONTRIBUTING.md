@@ -2,6 +2,28 @@
 
 Help readers verify a citation, correct attribution, repair an internal link or improve accessibility. Search existing issues first. Small corrections can go straight to a pull request.
 
+## Choose a contribution
+
+Start with something you already use. Check the linked issue for current status and comments before starting. If it has closed, [browse open tasks](https://github.com/cyberazy/appsec-research-library/issues?q=is%3Aissue%20is%3Aopen%20no%3Aassignee).
+
+| I can help with | Choose one task | What to include |
+| --- | --- | --- |
+| Reference managers | [Zotero](https://github.com/cyberazy/appsec-research-library/issues/1) or [Mendeley](https://github.com/cyberazy/appsec-research-library/issues/5) | A tested import guide with the app version and a sample record check |
+| Source verification | [Check publication titles](https://github.com/cyberazy/appsec-research-library/issues/7) | Public evidence for a correction, with the original URL intact |
+| Release downloads | [Verify signed files](https://github.com/cyberazy/appsec-research-library/issues/25) or [use the ZIP offline](https://github.com/cyberazy/appsec-research-library/issues/27) | Reproducible instructions and a failure case |
+| Browser testing | [Long titles on narrow screens](https://github.com/cyberazy/appsec-research-library/issues/29) or [keyboard, screen reader, zoom or forced colors](https://github.com/cyberazy/appsec-research-library/issues/30) | A tested procedure for one environment, with expected and observed behavior |
+| Python | [Stable keys](https://github.com/cyberazy/appsec-research-library/issues/13) or [BibTeX URL encoding](https://github.com/cyberazy/appsec-research-library/issues/28) | An offline regression test with synthetic data |
+| JavaScript | [Search shortcut](https://github.com/cyberazy/appsec-research-library/issues/11) or [key lookup](https://github.com/cyberazy/appsec-research-library/issues/12) | A keyboard check and a regression test |
+| Data exports | [CSV download](https://github.com/cyberazy/appsec-research-library/issues/8) | A sample export and checks for quoting, Unicode and row counts |
+
+### From issue to first PR
+
+1. Comment with the task and the scope you plan to cover. For shared issues, name one scenario and use **Refs** instead of **Closes** in the PR so other scenarios stay open.
+2. Fork the repository and create a branch from `main`. For a small documentation change, GitHub's file editor can create the fork and branch for you. Never include private data or credentials.
+3. Open a PR against `cyberazy/appsec-research-library:main`. Link the issue, describe what you tested and note anything you could not verify. A draft is welcome if you need feedback. If CI is waiting for approval, the maintainer can start it.
+
+For example, a screen reader volunteer could write “Refs #30. I checked filtering and reset in Firefox with NVDA. The guide records what was announced and how to repeat the check.” Include only observations you actually made.
+
 ## Your first contribution
 
 - **Check one citation without installing anything.** Open the [index](https://cyberazy.github.io/appsec-research-library/), compare one record with its original publication and choose **Suggest a correction** if you find an error. Check that the citation key is in the form. Include the public evidence and what should change. For private matters use [SECURITY.md](SECURITY.md).
