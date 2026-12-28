@@ -24,8 +24,14 @@ class CatalogTests(unittest.TestCase):
     def test_bad_rows(self):
         row = ['topic', 'group', '2026-01-02', 'A', 'paper', 'Title', 'https://example.org', '', 'no']
         self.assertEqual(len(self.table('entries', [row])), 1)
-        for bad in [row[:-1], row + ['more'], row[:2] + ['2025-02-29'] + row[3:],
-                    row[:-1] + ['true'], row[:6] + ['file:///tmp/x'] + row[7:], row]:
+        for bad in [
+            row[:-1],
+            row + ['more'],
+            row[:2] + ['2025-02-29'] + row[3:],
+            row[:-1] + ['true'],
+            row[:6] + ['file:///tmp/x'] + row[7:],
+            row,
+        ]:
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 self.table('entries', [row, bad])
 

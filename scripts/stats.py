@@ -4,6 +4,7 @@
 Reads data/entries.csv (library entries) and, when present,
 data/researchers.csv and data/researcher_techniques.csv (researcher perspective).
 """
+
 import csv
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -58,7 +59,9 @@ def main() -> None:
     lib_authors = {r["author"].lower() for r in rows}
     both = sorted(p["handle"] for p in people if p["handle"].lower() in lib_authors)
     print(f"\nresearchers also cited as library authors: {len(both)}")
-    print(f"\ncombined distinct sources: {len({r['source_url'] for r in rows} | {r['source_url'] for r in items})}")
+    print(
+        f"\ncombined distinct sources: {len({r['source_url'] for r in rows} | {r['source_url'] for r in items})}"
+    )
 
 
 if __name__ == "__main__":

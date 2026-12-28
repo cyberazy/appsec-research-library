@@ -1,4 +1,5 @@
 """Offline checks for the statistics and link-audit commands."""
+
 import io
 import tempfile
 import unittest
@@ -16,7 +17,8 @@ class ReportingTests(unittest.TestCase):
             (root / 'entries.csv').write_text(
                 'author,date,annotated,theme,category,type,source_url\n'
                 'Alex,2026-03-01,yes,web,index,paper,https://example.org/a\n',
-                encoding='utf-8')
+                encoding='utf-8',
+            )
             output = io.StringIO()
             with redirect_stdout(output):
                 stats.main()
@@ -27,7 +29,8 @@ class ReportingTests(unittest.TestCase):
                 'handle,date,theme,category,type,summary,in_library,source_url\n'
                 'alex,,web,index,paper,Text,yes,https://example.org/a\n'
                 'alex,2026-02-01,web,index,post,,no,https://example.org/b\n',
-                encoding='utf-8')
+                encoding='utf-8',
+            )
             output = io.StringIO()
             with redirect_stdout(output):
                 stats.main()
@@ -56,7 +59,9 @@ class ReportingTests(unittest.TestCase):
             (Path(folder) / 'README.md').write_text(
                 '[a](https://github.com/a) [again](https://github.com/a#top) '
                 '[b](https://github.com/b) [c](https://github.com/c) '
-                '[external](https://example.org/)', encoding='utf-8')
+                '[external](https://example.org/)',
+                encoding='utf-8',
+            )
             output = io.StringIO()
             with patch('sys.argv', ['links.py', '--online']), redirect_stdout(output):
                 with self.assertRaisesRegex(SystemExit, '410 https://github.com/c'):

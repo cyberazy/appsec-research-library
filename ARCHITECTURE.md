@@ -24,3 +24,9 @@ This is a static bibliography. Readers need accurate attribution, safe navigatio
 Reject a change that weakens these guarantees until its impact is understood. If a bad build reaches Pages, revert the offending change through a PR, verify the rebuilt index and downloads and record the affected revision. For exposed personal data or credentials, start with [private handling](SECURITY.md) because reverting a commit leaves history and cached copies.
 
 Update this document in the same PR as any change to data sources, browser requests, trust boundaries or publication privileges. Recheck assumptions when changing hosting or adding a dependency.
+
+## Algorithm changes
+
+The catalogue has no selectable cryptographic suite. Hosting handles HTTPS and the external signing and verification tools determine the provenance algorithms. Maintaining parallel implementations in the static client would duplicate that tooling without protecting an additional trust boundary. If the provider changes algorithms, test signing and verification together on a sample build and preserve verification instructions for older bundles.
+
+Citation keys are stable references, not security checks. Changing their digest would break links in existing bibliographies. Preserve old identifiers and document a migration before changing the key format.
