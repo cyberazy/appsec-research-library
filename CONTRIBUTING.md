@@ -18,7 +18,7 @@ Help readers verify a citation, correct attribution, repair an internal link or 
 
 ## Local checks
 
-Use Python 3.11+ and a recent Node.js. From the repository root run
+Use Python 3.11+ and Node.js 22.12 or newer in the 22.x line. From the repository root run
 
 ```sh
 python scripts/stats.py
@@ -49,6 +49,16 @@ The JavaScript suite runs the site code against synthetic records in a simulated
 It checks page boundaries, ordering, filters and reset-to-first-page behavior across 300 cases.
 Set `FC_SEED` to the seed printed by fast-check to repeat a failure. The browser build has no npm dependency.
 Include a regression test with a bug fix and tests for new behavior. Explain any exceptions in the pull request.
+
+## Change requirements
+
+Only submit material you have the right to contribute under the repository license. Keep code, tests and documentation current in the same change. Major features require automated tests. Bug fixes should include a regression test that fails before the fix. Explain any exception and how the behavior was checked.
+
+For Python use four spaces, snake_case functions and explicit imports. For JavaScript use two spaces, camelCase functions, const by default and semicolons. In both languages use UTF-8, avoid trailing whitespace and keep untrusted data separate from markup. Follow the [review checklist](GOVERNANCE.md#review-checklist).
+
+The build uses the Python standard library. Test dependencies are recorded in [the npm lockfile](tests/fuzz/package-lock.json). [Dependabot](.github/dependabot.yml) checks actions and test dependencies weekly. Review advisories for reachability, update affected dependencies and rerun both test suites. Record the reason when a finding does not apply.
+
+[Extended CodeQL](.github/workflows/codeql.yml) checks Python and JavaScript on PRs, pushes to main and weekly. The log shows rule identifiers and counts. Use the same revision and security-extended suite locally to investigate. Default setup handles the Security tab. Report sensitive findings privately.
 
 ## Review and release
 
