@@ -35,8 +35,33 @@ Local previews do not request the Hits.sh badge. `showViews()` in `site/app.js` 
 
 To verify the local behavior, open the browser's Network panel, reload the localhost page and filter for `hits.sh`. Search the index and change pages; no badge image request should appear. Do not open the external view-history or counter-privacy links during this check.
 
+## Generated test cases
+
+Run `python -m unittest discover -s tests -v` for the CSV round trips and malformed rows.
+For the search and pagination properties use Node.js 22 and npm from the repository root.
+
+```sh
+npm ci --prefix tests/fuzz --ignore-scripts
+npm --prefix tests/fuzz test
+```
+
+The JavaScript suite runs the site code against synthetic records in a simulated DOM.
+It checks page boundaries, ordering, filters and reset-to-first-page behavior across 300 cases.
+Set `FC_SEED` to the seed printed by fast-check to repeat a failure. The browser build has no npm dependency.
+Include a regression test with a bug fix and tests for new behavior. Explain any exceptions in the pull request.
+
 ## Review and release
 
 Include the purpose, evidence and checks run in your PR. Note any limitations. The maintainer verifies attribution, license compatibility, links and generated artifacts before merging. See [the conduct guidelines](CODE_OF_CONDUCT.md).
 
-For a release, update the changelog and version label, run checks on the final commit, then tag that commit with a semantic version. Publish the contents of the fresh build as a zip plus the citation and statistics files. Verify the deployed index and downloads. Use a patch for corrections, a minor version for compatible additions and a major version for incompatible export changes.
+For a release, update the changelog and run the checks on the final commit. In **Actions → Library → Run workflow**, select `main`, provide an unused tag such as `v1.1.0` and enable publication. Use a patch for corrections, a minor version for compatible additions and a major version for incompatible export changes.
+
+Pushes to `main` and manual builds produce a `signed-library` workflow artifact after Pages succeeds. Each build signs SLSA provenance for the ZIP, both citation downloads and the statistics file. CI verifies all four against the source commit before the manual publication job can run. Check the deployed index and downloads after publication.
+
+For a signed build, download the file and its matching `provenance.sigstore.json` into one directory. Verify the file with the GitHub CLI and compare the reported source commit with the expected commit.
+
+```sh
+gh attestation verify citations.json --repo cyberazy/appsec-research-library --bundle provenance.sigstore.json
+```
+
+`provenance.intoto.jsonl` contains the signed in-toto envelope. Keep the Sigstore bundle for certificate and transparency log evidence. Release `v1.0.0` predates this workflow.
