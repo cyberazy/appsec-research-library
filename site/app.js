@@ -45,13 +45,30 @@ function render() {
   byId('next').disabled = page >= pages;
 }
 
+function validateCitation(row, ids) {
+  if (!row || !['id', 'title', 'author', 'date', 'url'].every(key =>
+    typeof row[key] === 'string' && row[key].trim())) throw Error('Incomplete citation');
+  if (ids.has(row.id)) throw Error('Duplicate citation');
+  ids.add(row.id);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(row.date) ||
+      new Date(row.date).toISOString().slice(0, 10) !== row.date) throw Error('Invalid date');
+  const source = new URL(row.url);
+  const authority = /^https?:\/\/([^/?#]+)/i.exec(row.url);
+  if (!authority || authority[1].includes('@') ||
+      /[\s\\\x00-\x1f\x7f]/.test(row.url) ||
+      source.username || source.password || !['', '80', '443'].includes(source.port)) {
+    throw Error('Invalid URL');
+  }
+}
+
 async function start() {
   const response = await fetch('citations.json');
   if (!response.ok) throw Error('Index unavailable');
   const rows = await response.json();
-  const counts = new Map(), authors = new Set();
+  if (!Array.isArray(rows)) throw Error('Invalid catalogue');
+  const counts = new Map(), authors = new Set(), ids = new Set();
   for (const row of rows) {
-    if (!['https:', 'http:'].includes(new URL(row.url).protocol)) throw Error('Invalid URL');
+    validateCitation(row, ids);
     row.search = (row.title + ' ' + row.author).toLowerCase();
     authors.add(row.author);
     const y = row.date.slice(0, 4);

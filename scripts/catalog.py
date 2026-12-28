@@ -25,8 +25,9 @@ def valid_url(value):
     try:
         parts = urlsplit(value)
         return bool(parts.scheme in ('http', 'https') and parts.hostname
+                    and value.lower().startswith(('http://', 'https://'))
                     and parts.username is None and parts.port in (None, 80, 443)
-                    and not re.search(r'[\s\\\x00-\x1f]', value))
+                    and not re.search(r'[\s\\\x00-\x1f\x7f]', value))
     except ValueError:
         return False
 

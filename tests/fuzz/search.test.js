@@ -1,11 +1,26 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { test } from 'node:test';
+import { createRequire } from 'node:module';
+import { after, test } from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 import { Script } from 'node:vm';
 import * as fc from 'fast-check';
 
-const app = new Script(readFileSync(new URL('../../site/app.js', import.meta.url), 'utf8'));
+const filename = 'site/app.js';
+let source = readFileSync(new URL('../../site/app.js', import.meta.url), 'utf8');
+const coverage = {};
+if (process.env.CATALOG_COVERAGE === '1') {
+  // Share statement counters across the otherwise isolated VM contexts.
+  const { createInstrumenter } = createRequire(import.meta.url)('istanbul-lib-instrument');
+  source = createInstrumenter().instrumentSync(source, filename);
+  after(() => {
+    const counts = Object.values(coverage[filename].s);
+    const covered = counts.filter(n => n > 0).length;
+    console.log(filename, covered, 'of', counts.length, 'statements covered');
+    assert.ok(counts.length && covered / counts.length >= 0.8);
+  });
+}
+const app = new Script(source, { filename });
 
 // Simulate the small DOM surface used by the index, with no network or tracking.
 function node() {
@@ -13,29 +28,34 @@ function node() {
     value: '', style: {}, children: [],
     append(...items) { this.children.push(...items); },
     replaceChildren(...items) { this.children = items; },
-    add() {}, prepend() {}, setAttribute() {}, focus() {}, scrollIntoView() {}
+    add() {}, prepend(item) { this.children.unshift(item); }, setAttribute() {}, focus() {}, scrollIntoView() {}
   };
 }
 
-async function load(rows) {
+async function load(rows, { ok = true, published = false } = {}) {
   const elements = new Map();
   function get(id) {
     if (!elements.has(id)) elements.set(id, node());
     return elements.get(id);
   }
   app.runInNewContext({
+    __coverage__: coverage,
     document: { getElementById: get, createElement: node, querySelector: get },
-    fetch: async () => ({ ok: true, json: async () => structuredClone(rows) }),
-    location: { origin: 'http://localhost' }, Option: node, URL, URLSearchParams
+    fetch: async () => ({ ok, json: async () => structuredClone(rows) }),
+    location: { origin: published ? 'https://cyberazy.github.io' : 'http://localhost',
+      pathname: '/appsec-research-library/' },
+    Image: class { set src(url) { this.url = url; this.onload(); } },
+    requestAnimationFrame: fn => fn(), Option: node, URL, URLSearchParams
   });
   await setImmediate();
-  assert.equal(typeof get('form').oninput, 'function');
   return get;
 }
 
 const word = fc.oneof(fc.string({ maxLength: 18 }), fc.constantFrom('API', 'کتاب', 'café', 'a & b'));
 const row = fc.record({
-  title: word, author: word, date: fc.constantFrom('2026-03-01', '2025-01-02')
+  title: word.map(s => s.trim() || 'Title'),
+  author: word.map(s => s.trim() || 'Author'),
+  date: fc.constantFrom('2026-03-01', '2025-01-02')
 });
 const rows = fc.oneof(fc.array(row, { maxLength: 55 }),
   fc.constantFrom(0, 1, 15, 16, 30, 31).chain(n => fc.array(row, { minLength: n, maxLength: n })));
@@ -48,6 +68,7 @@ test('filtering and pagination preserve every matching citation exactly once', a
         ...item, id: String(i), url: 'https://example.org/' + i
       }));
       const get = await load(entries);
+      assert.equal(typeof get('form').oninput, 'function');
       get('query').value = '  ' + term + '  ';
       get('year').value = year;
       get('order').value = order;
@@ -71,3 +92,53 @@ test('filtering and pagination preserve every matching citation exactly once', a
       assert.equal(get('prev').disabled, true);
     }), { numRuns: 300, ...(process.env.FC_SEED ? { seed: Number(process.env.FC_SEED) } : {}) });
 });
+
+const sample = { id: 'key', title: '<em>Title</em>', author: 'A',
+  date: '2024-02-29', url: 'https://example.org/a' };
+
+test('reject the entire index before rendering any invalid citation', async () => {
+  const invalid = [null, {}, { ...sample }, { ...sample, id: 'b', date: '2025-02-29' },
+    { ...sample, id: 'b', author: '  ' }, { ...sample, id: 'b', title: 1 }];
+  for (const url of ['file:///tmp/x', 'https://user@example.org', 'https://example.org:8080',
+    'https://example.org/a b', 'https:example.org', '//example.org', 'https://example.org/\\x']) {
+    invalid.push({ ...sample, id: 'b', url });
+  }
+  for (const data of [{}, ...invalid.map(row => [sample, row])]) {
+    const get = await load(data);
+    assert.match(get('status').textContent, /Could not load/);
+    assert.equal(get('list').children.length, 0);
+    assert.equal(get('form').oninput, undefined);
+  }
+  assert.match((await load([], { ok: false }))('status').textContent, /Could not load/);
+});
+
+test('titles stay text and only the published page requests the fixed counter', async () => {
+  const local = await load([sample]);
+  assert.equal(local('views').children.length, 0);
+  const get = await load([sample], { published: true });
+  const link = get('list').children[0].children[1];
+  assert.equal(link.textContent, sample.title + ' ↗');
+  assert.equal(link.rel, 'noreferrer');
+  let prevented = false;
+  get('form').onsubmit({ preventDefault() { prevented = true; } });
+  assert.ok(prevented);
+  get('query').value = 'private search';
+  get('form').oninput();
+  get('form').onreset();
+  assert.equal(get('views').children.length, 1);
+  const badge = get('views').children[0];
+  assert.equal(badge.referrerPolicy, 'no-referrer');
+  assert.equal(new URL(badge.url).hostname, 'hits.sh');
+  assert.ok(!badge.url.includes('private'));
+});
+
+if (process.env.CHECK_BUILT_INDEX === '1') {
+  test('the published renderer accepts every generated citation', async () => {
+    const rows = JSON.parse(readFileSync(new URL('../../dist/citations.json', import.meta.url), 'utf8'));
+    assert.ok(rows.length > 0);
+    const get = await load(rows);
+    assert.equal(typeof get('form').oninput, 'function');
+    assert.equal(get('list').children.length, Math.min(15, rows.length));
+    assert.ok(get('intro').textContent.startsWith(rows.length + ' distinct sources'));
+  });
+}
