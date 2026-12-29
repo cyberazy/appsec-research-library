@@ -1,6 +1,6 @@
 # Decisions and review
 
-The project uses a single-maintainer model. [@cyberazy](https://github.com/cyberazy) maintains the repository, triages private reports, manages access, decides what merges and publishes releases. [CODEOWNERS](.github/CODEOWNERS) routes contributed changes for review. It does not grant access or impose another approval.
+The project has one day-to-day maintainer. [@cyberazy](https://github.com/cyberazy) maintains the repository, triages private reports, manages access, decides what merges and publishes releases. [CODEOWNERS](.github/CODEOWNERS) routes contributed changes for review. It does not grant access or impose another approval.
 
 Contributors supply public evidence, respect [the conduct policy](CODE_OF_CONDUCT.md) and follow [the contribution guide](CONTRIBUTING.md). Anyone can review. Reviewers identify the revision they checked, separate blocking defects from suggestions and describe tests and limitations. Contributors and reviewers are identified by their issue, PR and review history.
 
@@ -25,11 +25,15 @@ Contributors supply public evidence, respect [the conduct policy](CODE_OF_CONDUC
 
 ## Continuity
 
-A second maintainer with release and recovery access has not been established by this policy. Public clones preserve the data and build instructions. They do not restore administrative access. For a planned handover, agree on a successor publicly, grant only the needed roles, rehearse a build and recovery, then review access and revoke obsolete grants. Never exchange personal tokens.
+If [@cyberazy](https://github.com/cyberazy) can no longer maintain the project, [@razihosseini](https://github.com/razihosseini) has agreed to continue releases or coordinate a handover to a new maintainer. The owner retains administrative access and final say over routine merges.
+
+On 2026-12-29, the owner verified that @razihosseini accepted the invitation and has Write access to this repository. @cyberazy retains Admin access. Each can manage issues, merge changes after required checks pass and [publish GitHub releases](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository) from their own account. If either person becomes unavailable, the other continues through this repository and its existing release channel. No transfer of personal credentials is required.
+
+For a handover, announce the successor in this repository, grant only the permissions needed, rehearse a build and recovery, then revoke obsolete access. Never exchange personal tokens.
 
 ### Recovery rehearsal
 
-The target is seven days from loss of a maintainer. Until a second authorized person completes this exercise the target remains unverified.
+The continuity plan calls for issue handling, merging and release capability within seven days of confirming either maintainer is unavailable. Repository permissions have been checked. The timed recovery rehearsal below has not yet been completed.
 
 1. Within 24 hours, the backup maintainer checks access from their own account, acknowledges open issues and confirms access to private reports without copying them into public issues.
 2. By day three, triage a sample issue and process a small reviewed change through normal CI. If blocked, contact the repository owner or platform support through official recovery channels. Record the missing permission without sharing credentials.
