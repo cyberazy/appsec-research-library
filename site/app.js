@@ -15,9 +15,11 @@ function element(tag, text, cls = '') {
 }
 
 function render() {
-  const terms = query.value.toLowerCase().trim().split(/\s+/);
+  const needle = query.value.toLowerCase().trim();
+  const terms = needle.split(/\s+/);
   const hits = citations.filter(
-    (row) => row.date.startsWith(year.value) && terms.every((t) => row.search.includes(t)),
+    (row) =>
+      row.date.startsWith(year.value) && (row.key === needle || terms.every((t) => row.search.includes(t))),
   );
   if (order.value === 'asc') hits.reverse();
   if (order.value === 'author') hits.sort((a, b) => a.author.localeCompare(b.author));
@@ -87,6 +89,7 @@ async function start() {
     ids = new Set();
   for (const row of rows) {
     validateCitation(row, ids);
+    row.key = row.id.toLowerCase();
     row.search = (row.title + ' ' + row.author).toLowerCase();
     authors.add(row.author);
     const y = row.date.slice(0, 4);
@@ -94,7 +97,7 @@ async function start() {
   }
   citations = rows;
   byId('intro').textContent =
-    `${rows.length} distinct sources from ${authors.size} authors. Search by title or author and narrow by publication year.`;
+    `${rows.length} distinct sources from ${authors.size} authors. Search by title, author or citation key and narrow by publication year.`;
   const peak = Math.max(...counts.values());
   for (const [y, count] of counts) {
     year.add(new Option(y, y));

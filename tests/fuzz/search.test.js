@@ -110,11 +110,13 @@ test('filtering and pagination preserve every matching citation exactly once', a
         get('order').value = order;
         get('form').oninput();
 
-        const tokens = term.toLowerCase().match(/\S+/g) ?? [];
+        const needle = term.toLowerCase().trim();
+        const tokens = needle.match(/\S+/g) ?? [];
         const expected = entries.filter(
           (r) =>
             (!year || r.date.slice(0, 4) === year) &&
-            tokens.every((t) => (r.title + ' ' + r.author).toLowerCase().includes(t)),
+            (r.id.toLowerCase() === needle ||
+              tokens.every((t) => (r.title + ' ' + r.author).toLowerCase().includes(t))),
         );
         if (order === 'asc') expected.reverse();
         if (order === 'author') expected.sort((a, b) => a.author.localeCompare(b.author));
@@ -252,4 +254,36 @@ test('the accessible table includes yearly totals in chronological order', async
   get('form').oninput();
   assert.equal(get('list').children.length, 0);
   assert.equal(get('year-counts').children.length, 2);
+});
+
+test('searching by exact citation key matches case-insensitively with surrounding spaces', async () => {
+  const first = { ...sample, id: 'appsecc9c1d52915cad5f3', title: 'First paper', date: '2025-05-01' };
+  const second = { ...sample, id: 'appsec1111111111111111', title: 'Second paper', date: '2024-05-01' };
+  const get = await load([first, second]);
+
+  get('query').value = '  APPSECC9C1D52915CAD5F3  ';
+  get('form').oninput();
+  assert.deepEqual(
+    get('list').children.map((li) => li.children[1].href),
+    [first.url],
+  );
+
+  get('year').value = '2024';
+  get('form').oninput();
+  assert.equal(get('list').children.length, 0);
+  assert.match(get('status').textContent, /No matches/);
+
+  get('query').value = '';
+  get('year').value = '';
+  get('form').onreset();
+  assert.equal(get('list').children.length, 2);
+
+  get('query').value = 'appsec';
+  get('form').oninput();
+  assert.equal(get('list').children.length, 0);
+
+  get('query').value = 'second';
+  get('form').oninput();
+  assert.equal(get('list').children.length, 1);
+  assert.equal(get('list').children[0].children[1].textContent, 'Second paper ↗');
 });
