@@ -1,6 +1,6 @@
 # Decisions and review
 
-The project uses a single-maintainer model. [@cyberazy](https://github.com/cyberazy) maintains the repository, triages private reports, manages access, decides what merges and publishes releases. [CODEOWNERS](.github/CODEOWNERS) routes contributed changes for review. It does not grant access or impose another approval.
+The project has one day-to-day maintainer. [@cyberazy](https://github.com/cyberazy) maintains the repository, triages private reports, manages access, decides what merges and publishes releases. [CODEOWNERS](.github/CODEOWNERS) routes contributed changes for review. It does not grant access or impose another approval.
 
 Contributors supply public evidence, respect [the conduct policy](CODE_OF_CONDUCT.md) and follow [the contribution guide](CONTRIBUTING.md). Anyone can review. Reviewers identify the revision they checked, separate blocking defects from suggestions and describe tests and limitations. Contributors and reviewers are identified by their issue, PR and review history.
 
@@ -25,7 +25,11 @@ Contributors supply public evidence, respect [the conduct policy](CODE_OF_CONDUC
 
 ## Continuity
 
-A second maintainer with release and recovery access has not been established by this policy. Public clones preserve the data and build instructions. They do not restore administrative access. For a planned handover, agree on a successor publicly, grant only the needed roles, rehearse a build and recovery, then review access and revoke obsolete grants. Never exchange personal tokens.
+If [@cyberazy](https://github.com/cyberazy) can no longer maintain the project, [@razihosseini](https://github.com/razihosseini) has agreed to continue releases or coordinate a handover to a new maintainer. The owner retains administrative access and final say over routine merges.
+
+The owner sent a GitHub collaborator invitation for this repository. After acceptance, verify Write access and check whether the backup maintainer can publish a release through the existing channel or direct users to a successor from this repository. Record the results below before claiming verified continuity. A public fork alone cannot redirect existing users.
+
+For a handover, announce the successor in this repository, grant only the permissions needed, rehearse a build and recovery, then revoke obsolete access. Never exchange personal tokens.
 
 ### Recovery rehearsal
 
