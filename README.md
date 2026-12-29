@@ -2,7 +2,7 @@
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cyberazy/appsec-research-library/badge)](https://scorecard.dev/viewer/?uri=github.com/cyberazy/appsec-research-library)
 
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18908/badge)](https://www.bestpractices.dev/en/projects/18908/passing)
+[![OpenSSF Best Practices Silver](https://www.bestpractices.dev/projects/18908/badge)](https://www.bestpractices.dev/en/projects/18908/silver)
 
 [Architecture and threat model](ARCHITECTURE.md) · [Governance and review](GOVERNANCE.md) · [Local setup](CONTRIBUTING.md#local-checks)
 
