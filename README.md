@@ -183,4 +183,4 @@ tests/          automated checks
 
 ## Author
 
-Liam Bennett ([@cyberazy](https://github.com/cyberazy)): security researcher and bug bounty hunter (HackerOne: `cyberazy`), M.Sc. in Computer Systems Architecture.
+Hossein Abbasisardari ([@cyberazy](https://github.com/cyberazy)): security researcher and bug bounty hunter (HackerOne: `cyberazy`), M.Sc. in Computer Systems Architecture.
