@@ -27,13 +27,13 @@ Contributors supply public evidence, respect [the conduct policy](CODE_OF_CONDUC
 
 If [@cyberazy](https://github.com/cyberazy) can no longer maintain the project, [@razihosseini](https://github.com/razihosseini) has agreed to continue releases or coordinate a handover to a new maintainer. The owner retains administrative access and final say over routine merges.
 
-The owner sent a GitHub collaborator invitation for this repository. After acceptance, verify Write access and check whether the backup maintainer can publish a release through the existing channel or direct users to a successor from this repository. Record the results below before claiming verified continuity. A public fork alone cannot redirect existing users.
+On 2026-12-29, the owner verified that @razihosseini accepted the invitation and has Write access to this repository. @cyberazy retains Admin access. Each can manage issues, merge changes after required checks pass and [publish GitHub releases](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository) from their own account. If either person becomes unavailable, the other continues through this repository and its existing release channel. No transfer of personal credentials is required.
 
 For a handover, announce the successor in this repository, grant only the permissions needed, rehearse a build and recovery, then revoke obsolete access. Never exchange personal tokens.
 
 ### Recovery rehearsal
 
-The target is seven days from loss of a maintainer. Until a second authorized person completes this exercise the target remains unverified.
+The continuity plan calls for issue handling, merging and release capability within seven days of confirming either maintainer is unavailable. Repository permissions have been checked. The timed recovery rehearsal below has not yet been completed.
 
 1. Within 24 hours, the backup maintainer checks access from their own account, acknowledges open issues and confirms access to private reports without copying them into public issues.
 2. By day three, triage a sample issue and process a small reviewed change through normal CI. If blocked, contact the repository owner or platform support through official recovery channels. Record the missing permission without sharing credentials.
