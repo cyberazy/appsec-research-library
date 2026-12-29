@@ -13,7 +13,7 @@ Start with something you already use. Check the linked issue for current status 
 | Release downloads | [Verify signed files](https://github.com/cyberazy/appsec-research-library/issues/25) or [use the ZIP offline](https://github.com/cyberazy/appsec-research-library/issues/27) | Reproducible instructions and a failure case |
 | Browser testing | [Long titles on narrow screens](https://github.com/cyberazy/appsec-research-library/issues/29) or [keyboard, screen reader, zoom or forced colors](https://github.com/cyberazy/appsec-research-library/issues/30) | A tested procedure for one environment, with expected and observed behavior |
 | Python | [Test citation key stability after a metadata correction](https://github.com/cyberazy/appsec-research-library/issues/13) | Use synthetic data and run offline. See [a merged BibTeX regression test](https://github.com/cyberazy/appsec-research-library/pull/32) for an example. |
-| JavaScript | [Search shortcut](https://github.com/cyberazy/appsec-research-library/issues/11) or [key lookup](https://github.com/cyberazy/appsec-research-library/issues/12) | A keyboard check and a regression test |
+| JavaScript | [Search shortcut](https://github.com/cyberazy/appsec-research-library/issues/11) | Check keyboard behavior and add a regression test. See [the merged key lookup](https://github.com/cyberazy/appsec-research-library/pull/35) for an example. |
 | Data exports | [CSV download](https://github.com/cyberazy/appsec-research-library/issues/8) | A sample export and checks for quoting, Unicode and row counts |
 
 ### From issue to first PR

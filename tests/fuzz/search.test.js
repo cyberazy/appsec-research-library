@@ -202,6 +202,26 @@ test('titles stay text and only the published page requests the fixed counter', 
 });
 
 if (process.env.CHECK_BUILT_INDEX === '1') {
+  test('every exported BibTeX key finds its original citation in the built index', async () => {
+    const rows = JSON.parse(readFileSync(new URL('../../dist/citations.json', import.meta.url), 'utf8'));
+    const bib = readFileSync(new URL('../../dist/citations.bib', import.meta.url), 'utf8');
+    const keys = Array.from(bib.matchAll(/^@misc\{([^,]+),/gm), (match) => match[1]);
+    const urls = new Map(rows.map((row) => [row.id, row.url]));
+    assert.ok(rows.length > 0);
+    assert.equal(keys.length, rows.length);
+    assert.equal(new Set(keys).size, rows.length);
+
+    const get = await load(rows);
+    for (const key of keys) {
+      assert.ok(urls.has(key), key);
+      get('query').value = '  ' + key.toUpperCase() + '  ';
+      get('form').oninput();
+      const results = get('list').children;
+      assert.equal(results.length, 1, key);
+      assert.equal(results[0].children[1].href, urls.get(key), key);
+    }
+  });
+
   test('the published renderer accepts every generated citation', async () => {
     const rows = JSON.parse(readFileSync(new URL('../../dist/citations.json', import.meta.url), 'utf8'));
     assert.ok(rows.length > 0);

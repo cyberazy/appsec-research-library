@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Find a citation by its complete BibTeX key, even with different capitalization or surrounding spaces. The year filter still applies. Thanks to [@zgndia](https://github.com/cyberazy/appsec-research-library/pull/35).
+
 ## 1.1.0 — 2026-12-28
 
 - Follow the system dark theme, provide a table of annual source counts and return keyboard focus to the results status after pagination.
