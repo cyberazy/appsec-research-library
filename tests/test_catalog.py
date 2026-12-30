@@ -99,6 +99,36 @@ class CatalogTests(unittest.TestCase):
             catalog.bib(ordinary).splitlines(),
         )
 
+    def test_citations_csv_escaping_and_unicode(self):
+        rows = [
+            dict(
+                id='appsec0000000000000001',
+                title='Café, "quoted"\nline 2',
+                author='@handle',
+                date='2026-01-02',
+                url='https://example.org/a',
+            ),
+            dict(
+                id='appsec0000000000000002',
+                title='=SUM(1,2)',
+                author='  +author',
+                date='2026-01-01',
+                url='https://example.org/b',
+            ),
+        ]
+        csv_path = self.root / 'citations.csv'
+        catalog.write_citations_csv(csv_path, rows)
+        with csv_path.open(encoding='utf-8', newline='') as stream:
+            parsed = list(csv.reader(stream))
+        self.assertEqual(parsed[0], ['id', 'title', 'author', 'date', 'url'])
+        self.assertEqual(
+            parsed[1:],
+            [
+                ['appsec0000000000000001', 'Café, "quoted"\nline 2', "'@handle", '2026-01-02', 'https://example.org/a'],
+                ['appsec0000000000000002', "'=SUM(1,2)", "'  +author", '2026-01-01', 'https://example.org/b'],
+            ],
+        )
+
     def test_outputs(self):
         catalog.build(self.root)
         rows = json.loads((self.root / 'citations.json').read_text(encoding='utf8'))
@@ -108,6 +138,10 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(urls, {r['url'] for r in rows})
         self.assertEqual(len(rows), len({r['id'] for r in rows}))
         self.assertEqual(len(rows), sum(stats['years'].values()))
+        with (self.root / 'citations.csv').open(encoding='utf-8', newline='') as f:
+            csv_rows = list(csv.DictReader(f))
+        self.assertEqual(len(csv_rows), len(rows))
+        self.assertEqual([r['id'] for r in csv_rows], [r['id'] for r in rows])
         bib_text = (self.root / 'citations.bib').read_text(encoding='utf8')
         self.assertEqual(len(rows), bib_text.count('@misc{'))
         bib_keys = re.findall(r'^@misc\{([^,]+),', bib_text, flags=re.MULTILINE)

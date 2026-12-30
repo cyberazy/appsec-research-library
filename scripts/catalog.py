@@ -141,6 +141,23 @@ def bib(record):
     return '\n'.join(lines + ['}', ''])
 
 
+CSV_FIELDS = ('id', 'title', 'author', 'date', 'url')
+
+
+def csv_cell(value):
+    if value.startswith(('=', '+', '-', '@', '\t', '\r')) or value.lstrip().startswith(('=', '+', '-', '@')):
+        return "'" + value
+    return value
+
+
+def write_citations_csv(path, rows):
+    with path.open('w', encoding='utf-8', newline='') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(CSV_FIELDS)
+        for row in rows:
+            writer.writerow(csv_cell(row[field]) for field in CSV_FIELDS)
+
+
 def build(out):
     entries, people, items = validate()
     rows = citations(entries)
@@ -160,6 +177,7 @@ def build(out):
             json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n'
         )
     (out / 'citations.bib').write_text('\n'.join(map(bib, rows)), encoding='utf-8', newline='\n')
+    write_citations_csv(out / 'citations.csv', rows)
     shutil.copyfile(ROOT / 'LICENSE', out / 'LICENSE.txt')
     print(json.dumps(stats))
 
