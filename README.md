@@ -8,7 +8,7 @@
 
 [Browse the bibliography](https://cyberazy.github.io/appsec-research-library/) · [Release downloads](https://github.com/cyberazy/appsec-research-library/releases) · [Data quality](DATA_QUALITY.md)
 
-Search by title or author, filter by year and compare publication counts. To find a source from the BibTeX download, paste its full citation key into search. Capitalization and surrounding spaces are ignored. If the year filter excludes the source, choose **All years**. The first release contains 716 distinct citations from 737 entries. Download the complete JSON or BibTeX bibliography from the site. Bibliographic metadata is provided for attribution and literature review. Check titles against the original before publication.
+Search by title or author, filter by year and compare publication counts. To find a source from the BibTeX download, paste its full citation key into search. Capitalization and surrounding spaces are ignored. If the year filter excludes the source, choose **All years**. The first release contains 716 distinct citations from 737 entries. Download the complete JSON, CSV or BibTeX bibliography from the site. Bibliographic metadata is provided for attribution and literature review. Check titles against the original before publication.
 
 **Help improve the index.** [Share a reader experience](https://github.com/cyberazy/appsec-research-library/issues/new?template=feedback.yml) or select **Suggest a correction** beside any citation. [Choose a task by skill](CONTRIBUTING.md#choose-a-contribution) or [browse open starter tasks](https://github.com/cyberazy/appsec-research-library/contribute). You can contribute without writing code by testing an import, checking a title or documenting how the site works with your screen reader.
 
@@ -25,6 +25,8 @@ I maintain this library alongside my own bug bounty work. It is how I track wher
 ## Citation index
 
 To run locally with Python 3.11 or newer, run `python scripts/catalog.py`, then `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. Open http://127.0.0.1:8000/ in a browser. The build uses only the Python standard library.
+
+The generated `citations.csv` export contains the full deduplicated index with columns `id`, `title`, `author`, `date` and `url` in the same order as `citations.json`. Values starting with `=`, `+`, `-`, `@`, a tab or a carriage return (including after leading whitespace) are prefixed with a leading single quote (`'`) so spreadsheet applications treat them as text.
 
 [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
