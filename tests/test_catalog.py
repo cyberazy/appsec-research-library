@@ -124,7 +124,13 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(
             parsed[1:],
             [
-                ['appsec0000000000000001', 'Café, "quoted"\nline 2', "'@handle", '2026-01-02', 'https://example.org/a'],
+                [
+                    'appsec0000000000000001',
+                    'Café, "quoted"\nline 2',
+                    "'@handle",
+                    '2026-01-02',
+                    'https://example.org/a',
+                ],
                 ['appsec0000000000000002', "'=SUM(1,2)", "'  +author", '2026-01-01', 'https://example.org/b'],
             ],
         )
