@@ -133,12 +133,14 @@ gh release download "$tag" --repo cyberazy/appsec-research-library \
   --pattern stats.json \
   --pattern provenance.sigstore.json
 
-for file in "library-$tag.zip" citations.json citations.bib stats.json; do
-  gh attestation verify "$file" \
-    --repo cyberazy/appsec-research-library \
-    --source-digest "$sha" \
-    --bundle provenance.sigstore.json
-done
+(
+  for file in "library-$tag.zip" citations.json citations.bib stats.json; do
+    gh attestation verify "$file" \
+      --repo cyberazy/appsec-research-library \
+      --source-digest "$sha" \
+      --bundle provenance.sigstore.json || exit 1
+  done
+)
 ```
 
 Only those four release assets are covered by `provenance.sigstore.json`. GitHub's automatic **Source code (zip)** and **Source code (tar.gz)** archives are generated separately from the tag and are not included in the attestation bundle.
