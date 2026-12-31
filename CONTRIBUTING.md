@@ -114,11 +114,38 @@ For a release, update the changelog and run the checks on the final commit. In *
 
 Pushes to `main` and manual builds produce a `signed-library` workflow artifact after Pages succeeds. Each build signs SLSA provenance for the ZIP, both citation downloads and the statistics file. CI verifies all four against the source commit before the manual publication job can run. Check the deployed index and downloads after publication.
 
-For a signed build, download the file and its matching `provenance.sigstore.json` into one directory. Verify the file with the GitHub CLI and compare the reported source commit with the expected commit.
+For a signed release, download the attested files and their matching `provenance.sigstore.json` into one empty directory without executing any downloaded code. First resolve the expected commit digest from the release tag (for `v1.1.0`, the tag points to `121ff602efa8b650d20339e7aa949996466e1334`):
 
 ```sh
-gh attestation verify citations.json --repo cyberazy/appsec-research-library --bundle provenance.sigstore.json
+gh release view v1.1.0 --repo cyberazy/appsec-research-library --json targetCommitish
 ```
+
+Then verify all four attested release files with the repository and source commit pinned:
+
+```sh
+tag=v1.1.0
+sha=121ff602efa8b650d20339e7aa949996466e1334
+
+gh release download "$tag" --repo cyberazy/appsec-research-library \
+  --pattern "library-$tag.zip" \
+  --pattern citations.json \
+  --pattern citations.bib \
+  --pattern stats.json \
+  --pattern provenance.sigstore.json
+
+(
+  for file in "library-$tag.zip" citations.json citations.bib stats.json; do
+    gh attestation verify "$file" \
+      --repo cyberazy/appsec-research-library \
+      --source-digest "$sha" \
+      --bundle provenance.sigstore.json || exit 1
+  done
+)
+```
+
+Only those four release assets are covered by `provenance.sigstore.json`. GitHub's automatic **Source code (zip)** and **Source code (tar.gz)** archives are generated separately from the tag and are not included in the attestation bundle.
+
+If any file fails verification (a non-zero exit code from `gh attestation verify`), stop and do not use or extract it. Confirm that you downloaded the matching `provenance.sigstore.json` from the same release tag, re-check the expected commit digest, and retry with a fresh download from the official release page. If a fresh copy still fails, report it privately following [SECURITY.md](SECURITY.md) rather than using the file.
 
 `provenance.intoto.jsonl` contains the signed in-toto envelope. Keep the Sigstore bundle for certificate and transparency log evidence. Release `v1.0.0` predates this workflow.
 
