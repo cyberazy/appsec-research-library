@@ -1,4 +1,6 @@
 *{box-sizing:border-box}
+.skip{position:absolute;top:10px;left:4%;z-index:1;background:Canvas;color:CanvasText;padding:8px 14px}
+.skip:not(:focus){transform:translateY(-150%)}
 :root{--ink:#122f35;--pine:#096454;--line:#cdd9d4;--muted:#48635e}
 body{margin:0;background:#f8f9f4;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 .wrap{width:min(1110px,92%);margin:auto}
