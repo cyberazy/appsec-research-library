@@ -19,7 +19,7 @@ Distilled from the entries below. Techniques age, so verify them against current
 
 ## Annotated entries
 
-### (non-English post; see source)
+### Race conditions（条件竞争）
 
 - **Author:** Chen Guang (@chain00x) | **Date:** 2026-02-13 | **Type:** writeup
 - **Source:** https://blog.chain0x0.com/blog/Race%20conditions%EF%BC%88%E6%9D%A1%E4%BB%B6%E7%AB%9E%E4%BA%89%EF%BC%89
