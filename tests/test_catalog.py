@@ -73,15 +73,15 @@ class CatalogTests(unittest.TestCase):
 
     def test_citation_key_survives_metadata_corrections(self):
         row = dict(title='Draft', author='A', date='2026-01-01', source_url='https://example.org/a')
-        original, = catalog.citations([row])
+        (original,) = catalog.citations([row])
         corrected = dict(row, title='Final', author='B', date='2026-01-02')
-        updated, = catalog.citations([corrected])
+        (updated,) = catalog.citations([corrected])
 
         self.assertEqual(updated['id'], original['id'])
         for field in ('title', 'author', 'date'):
             self.assertEqual(updated[field], corrected[field])
 
-        other, = catalog.citations([dict(corrected, source_url='https://example.org/b')])
+        (other,) = catalog.citations([dict(corrected, source_url='https://example.org/b')])
         self.assertNotEqual(other['id'], updated['id'])
 
     def test_unbalanced_title(self):
