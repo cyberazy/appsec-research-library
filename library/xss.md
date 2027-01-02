@@ -21,7 +21,7 @@ Distilled from the entries below. Techniques age, so verify them against current
 
 ## Annotated entries
 
-### Is finance only races and IDOR?
+### 金融行业只有并发和越权？
 
 - **Author:** Chen Guang (@chain00x) | **Date:** 2026-04-11 | **Type:** technique
 - **Source:** https://blog.chain0x0.com/blog/%E9%87%91%E8%9E%8D%E8%A1%8C%E4%B8%9A%E5%8F%AA%E6%9C%89%E5%B9%B6%E5%8F%91%E5%92%8C%E8%B6%8A%E6%9D%83%EF%BC%9F

@@ -21,14 +21,14 @@ Distilled from the entries below. Techniques age, so verify them against current
 
 ## Annotated entries
 
-### Where is the road?
+### 敢问路在何方
 
 - **Author:** Chen Guang (@chain00x) | **Date:** 2026-09-24 | **Type:** writeup
 - **Source:** https://blog.chain0x0.com/blog/%E6%95%A2%E4%B8%BA%E8%B7%AF%E5%9C%A8%E4%BD%95%E6%96%B9
 
 A first-person essay by a full-time Chinese bug-bounty hunter about losing confidence after strong coding agents started finding high-severity web bugs from a one-line prompt. Early use of then-new models produced several serious findings quickly; later hunts hit already-reported bugs and some Chinese SRCs temporarily paused intake.
 
-### Is finance only races and IDOR?
+### 金融行业只有并发和越权？
 
 - **Author:** Chen Guang (@chain00x) | **Date:** 2026-04-11 | **Type:** technique
 - **Source:** https://blog.chain0x0.com/blog/%E9%87%91%E8%9E%8D%E8%A1%8C%E4%B8%9A%E5%8F%AA%E6%9C%89%E5%B9%B6%E5%8F%91%E5%92%8C%E8%B6%8A%E6%9D%83%EF%BC%9F

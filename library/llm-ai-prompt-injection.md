@@ -29,7 +29,7 @@ Notes that hunters now put prompt-injection text in bug reports so that AI-assis
 
 Overview of ten open-source tools for guarding and testing LLM applications, including NVIDIA NeMo Guardrails, Guardrails AI, LLM Guard and garak.
 
-### Where is the road?
+### 敢问路在何方
 
 - **Author:** Chen Guang (@chain00x) | **Date:** 2026-09-24 | **Type:** technique
 - **Source:** https://blog.chain0x0.com/blog/%E6%95%A2%E4%B8%BA%E8%B7%AF%E5%9C%A8%E4%BD%95%E6%96%B9
